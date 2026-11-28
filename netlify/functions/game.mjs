@@ -35,6 +35,9 @@ function validState(s) {
   if (typeof s.over !== "boolean") return false;
   if (s.mode !== undefined && !["three", "word", "h2h"].includes(s.mode)) return false;
   if (s.pc !== undefined && !(Number.isInteger(s.pc) && s.pc >= 0 && s.pc < 1000000)) return false;
+  if (s.g !== undefined && !(Number.isInteger(s.g) && s.g >= 1 && s.g < 1000)) return false;
+  if (s.tally !== undefined && !(Array.isArray(s.tally) && s.tally.length === 3 && s.tally.every((n) => Number.isInteger(n) && n >= 0 && n < 1000))) return false;
+  if (s.st !== undefined && (typeof s.st !== "object" || s.st === null || JSON.stringify(s.st).length > 2000)) return false;
   if (s.msg !== undefined && (typeof s.msg !== "string" || s.msg.length > 300)) return false;
   return true;
 }
@@ -126,6 +129,21 @@ export default async (req) => {
       // The turn just moved to the other player: note it, so a quiet player can be alerted later.
       if (g.state.over) await pendingStore.delete(code);
       else if (turnPassed) await pendingStore.setJSON(code, { seat: g.state.turn, at: Date.now() });
+      return json({ version: g.version });
+    }
+
+    if (body.action === "rematch") {
+      // After a game ends, either player can start the next one in the same game record.
+      const seat = g.seats.indexOf(body.token);
+      if (seat === -1 || !body.token) return json({ error: "not a player" }, 403);
+      if (!g.state.over) return json({ error: "game not over" }, 409);
+      if (!Number.isInteger(body.pz) || body.pz < 0 || body.pz > 999) return json({ error: "bad puzzle" }, 400);
+      if (!validState(body.state) || body.state.over) return json({ error: "bad state" }, 400);
+      if ((body.state.mode || "three") !== (g.state.mode || "three")) return json({ error: "bad state" }, 400);
+      if ((body.state.g || 1) !== (g.state.g || 1) + 1) return json({ error: "bad state" }, 400);
+      g.pz = body.pz; g.state = body.state; g.version += 1;
+      await store.setJSON(code, g);
+      await pendingStore.delete(code);
       return json({ version: g.version });
     }
 
