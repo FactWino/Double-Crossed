@@ -38,15 +38,25 @@ function validState(s) {
   if (s.g !== undefined && !(Number.isInteger(s.g) && s.g >= 1 && s.g < 1000)) return false;
   if (s.tally !== undefined && !(Array.isArray(s.tally) && s.tally.length === 3 && s.tally.every((n) => Number.isInteger(n) && n >= 0 && n < 1000))) return false;
   if (s.st !== undefined && (typeof s.st !== "object" || s.st === null || JSON.stringify(s.st).length > 2000)) return false;
+  if (s.tm !== undefined && !(Array.isArray(s.tm) && s.tm.length === 2 && s.tm.every((n) => Number.isFinite(n) && n >= 0 && n < 1e10))) return false;
+  if (s.te !== undefined && !(Number.isFinite(s.te) && s.te >= 0 && s.te < 4e12)) return false;
+  if (s.hq !== undefined && !(Array.isArray(s.hq) && s.hq.length === 2 && s.hq.every((n) => Number.isFinite(n) && n >= 0 && n < 4e12))) return false;
+  if (s.hu !== undefined && !(Number.isInteger(s.hu) && s.hu >= 0 && s.hu <= 10)) return false;
+  if (s.dn !== undefined && !(Number.isInteger(s.dn) && s.dn >= 0 && s.dn < 100000)) return false;
   if (s.msg !== undefined && (typeof s.msg !== "string" || s.msg.length > 300)) return false;
   return true;
 }
 
 // What a phone is allowed to see (never the secret tokens).
 const cleanName = (n) => String(n || "").replace(/[\u0000-\u001f\u007f<>&"]/g, " ").replace(/\s+/g, " ").trim().slice(0, 16);
+const cleanColor = (c) => (Number.isInteger(c) && c >= 0 && c < 16 ? c : null);
 const publicView = (g) => ({
   version: g.version,
   names: g.names || ["", ""],
+  colors: g.colors || [null, null],
+  ready: g.rd || [true, true],
+  startAt: g.rd ? g.startAt || 0 : 1,
+  now: Date.now(),
   joined: !!(g.seats[0] && g.seats[1]),
   pz: g.pz,
   state: g.state,
@@ -90,7 +100,8 @@ export default async (req) => {
       const hostSeat = 0; // the inviter is always Player 1; Across/Down is chosen at random in the game itself
       const seats = [null, null]; seats[hostSeat] = token;
       const names = ["", ""]; names[hostSeat] = cleanName(body.name);
-      const g = { version: 1, created: Date.now(), pz: body.pz, seats, names, state: body.state };
+      const colors = [null, null]; colors[hostSeat] = cleanColor(body.color);
+      const g = { version: 1, created: Date.now(), pz: body.pz, seats, names, colors, rd: [false, false], startAt: 0, state: body.state };
       await store.setJSON(code, g);
       await seenStore.set(code + ":" + hostSeat, String(Date.now()));
       return json({ code, token, seat: hostSeat, version: g.version });
@@ -107,6 +118,7 @@ export default async (req) => {
       const seat = g.seats[0] ? 1 : 0;
       g.seats[seat] = token;
       g.names = g.names || ["", ""]; g.names[seat] = cleanName(body.name);
+      g.colors = g.colors || [null, null]; g.colors[seat] = cleanColor(body.color);
       await store.setJSON(code, g);
       await seenStore.set(code + ":" + seat, String(Date.now()));
       return json({ token, seat, ...publicView(g) });
@@ -132,6 +144,17 @@ export default async (req) => {
       return json({ version: g.version });
     }
 
+    if (body.action === "ready") {
+      // Each player taps "I'm ready". When both have, head to head gets a shared start time a few seconds ahead.
+      const seat = g.seats.indexOf(body.token);
+      if (seat === -1 || !body.token) return json({ error: "not a player" }, 403);
+      g.rd = g.rd || [false, false];
+      g.rd[seat] = true;
+      if (g.rd[0] && g.rd[1] && !g.startAt) g.startAt = Date.now() + (g.state.mode === "h2h" ? 4000 : 0);
+      await store.setJSON(code, g);
+      return json({ ready: g.rd, startAt: g.startAt || 0, now: Date.now() });
+    }
+
     if (body.action === "rematch") {
       // After a game ends, either player can start the next one in the same game record.
       const seat = g.seats.indexOf(body.token);
@@ -141,7 +164,7 @@ export default async (req) => {
       if (!validState(body.state) || body.state.over) return json({ error: "bad state" }, 400);
       if ((body.state.mode || "three") !== (g.state.mode || "three")) return json({ error: "bad state" }, 400);
       if ((body.state.g || 1) !== (g.state.g || 1) + 1) return json({ error: "bad state" }, 400);
-      g.pz = body.pz; g.state = body.state; g.version += 1;
+      g.pz = body.pz; g.state = body.state; g.version += 1; g.rd = [false, false]; g.startAt = 0;
       await store.setJSON(code, g);
       await pendingStore.delete(code);
       return json({ version: g.version });
