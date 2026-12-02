@@ -44,6 +44,7 @@ function validState(s) {
   if (s.hu !== undefined && !(Number.isInteger(s.hu) && s.hu >= 0 && s.hu <= 10)) return false;
   if (s.dn !== undefined && !(Number.isInteger(s.dn) && s.dn >= 0 && s.dn < 100000)) return false;
   if (s.msg !== undefined && (typeof s.msg !== "string" || s.msg.length > 300)) return false;
+  if (s.rc !== undefined && s.rc !== 0 && s.rc !== 1) return false;
   return true;
 }
 
@@ -128,7 +129,9 @@ export default async (req) => {
       const seat = g.seats.indexOf(body.token);
       if (seat === -1 || !body.token) return json({ error: "not a player" }, 403);
       const h2h = g.state.mode === "h2h"; // head to head: no turns, either player may push
-      if (!h2h && g.state.turn !== seat) return json({ error: "not your turn" }, 403);
+      // When the grid is full but wrong (state.rc), both players race to fix it, so either may push.
+      const race = !!g.state.rc;
+      if (!h2h && !race && g.state.turn !== seat) return json({ error: "not your turn" }, 403);
       if (g.state.over) return json({ error: "game over" }, 409);
       if (body.version !== g.version) return json({ error: "out of date" }, 409);
       if (!validState(body.state)) return json({ error: "bad state" }, 400);
