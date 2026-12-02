@@ -64,8 +64,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #box p{margin:0;font-size:15px;line-height:1.45}
 .big{height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:700 17px system-ui,sans-serif}
 #tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#bell,#chatb,#rulesb,#sndb,#hintb,#clkb{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif}
-#bell[hidden],#chatb[hidden],#rulesb[hidden],#sndb[hidden],#hintb[hidden],#clkb[hidden],#chat[hidden]{display:none}
+#bell,#chatb,#rulesb,#sndb,#hintb,#clkb,#endg{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif}
+#bell[hidden],#chatb[hidden],#rulesb[hidden],#sndb[hidden],#hintb[hidden],#clkb[hidden],#endg[hidden],#chat[hidden]{display:none}
 #chatb.new,#hintb.new{color:var(--ink);border-color:var(--ink)}
 .gate #grid,.gate #clue,.gate #kb{visibility:hidden}
 .hd{font-size:30px;letter-spacing:6px;text-align:center;color:var(--ink)}
@@ -119,14 +119,21 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .big.two{height:auto;padding:11px 16px;text-align:left}
 .big.two small{display:block;margin-top:2px;font:500 13px system-ui,sans-serif;opacity:.8}
 .sg{display:grid;grid-template-columns:repeat(5,38px);grid-template-rows:repeat(3,38px);gap:3px;justify-content:center;margin:16px 0 6px}
-.sg .mc.me{color:var(--p1);animation:sj 7s infinite both}
+.sg .mc.me{color:var(--me);animation:sj 7s infinite both}
 .sg .mc.ow{animation:sk 7s infinite both}
-.sg .mc b.t1{animation:s1 7s infinite both}.sg .mc b.t2{animation:s2 7s infinite both}.sg .mc b.t3{animation:s3 7s infinite both}
+.sg .mc b.t1{animation:s1 7s infinite both}.sg .mc b.t2{animation:s2 7s infinite both}.sg .mc b.t3{animation:s3 7s infinite both}.sg .mc b.t4{animation:s4 7s infinite both}.sg .mc b.t5{animation:s5 7s infinite both}.sg .mc b.th{animation:sh 7s infinite both;color:var(--mut)}
 @keyframes s1{0%,8%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1.25)}16%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
 @keyframes s2{0%,22%{opacity:0;transform:scale(.4)}26%{opacity:1;transform:scale(1.25)}30%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
 @keyframes s3{0%,36%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.25)}44%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
-@keyframes sk{0%,52%{background:var(--p2t);color:var(--p2)}58%,93%{background:var(--p1t);color:var(--p1)}98%,100%{background:var(--p2t);color:var(--p2)}}
-@keyframes sj{0%,52%{background:var(--card)}58%,93%{background:var(--p1t)}98%,100%{background:var(--card)}}
+@keyframes s4{0%,50%{opacity:0;transform:scale(.4)}54%{opacity:1;transform:scale(1.25)}58%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+@keyframes s5{0%,64%{opacity:0;transform:scale(.4)}68%{opacity:1;transform:scale(1.25)}72%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+@keyframes sh{0%,44%{opacity:0;transform:scale(.4)}48%{opacity:1;transform:scale(1.25)}52%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
+@keyframes sk{0%,52%{background:var(--ot);color:var(--oc)}58%,93%{background:var(--met);color:var(--me)}98%,100%{background:var(--ot);color:var(--oc)}}
+@keyframes sj{0%,52%{background:var(--card)}58%,93%{background:var(--met)}98%,100%{background:var(--card)}}
+.sg .mc .a{animation:mo 7s infinite both}.sg .mc .n{animation:mi 7s infinite both}
+.sg .mp{animation:mpa 7s infinite}.sg .mp.late{animation:mpb 7s infinite}
+@keyframes mpb{0%,66%{opacity:0;transform:translateY(8px) scale(.5)}72%{opacity:1;transform:scale(1.2)}86%{opacity:1;transform:translateY(-12px)}96%,100%{opacity:0;transform:translateY(-20px)}}
+.sg+.spw .tt{margin:0;animation-duration:7s}
 .spw{height:84px;display:flex;justify-content:center;align-items:center}
 .sp{position:relative;opacity:0;animation:spo 7s infinite both}
 .sp.st::before{width:130px;height:130px;margin:-65px 0 0 -65px}
@@ -139,7 +146,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <div id="grid" role="grid" aria-label="Crossword grid"></div>
 <div id="clue"></div>
 <div id="msg" aria-live="polite"></div>
-<div id="tools"><button id="bell" hidden>🔔 Get turn alerts</button><button id="rulesb" hidden>📖 Rules</button><button id="chatb" hidden>💬 Taunt</button><button id="hintb" hidden>💡 Hint</button><button id="clkb" hidden>⏱</button><button id="sndb" hidden>🔊</button></div>
+<div id="tools"><button id="bell" hidden>🔔 Get turn alerts</button><button id="rulesb" hidden>📖 Rules</button><button id="chatb" hidden>💬 Taunt</button><button id="hintb" hidden>💡 Hint</button><button id="clkb" hidden>⏱</button><button id="sndb" hidden>🔊</button><button id="endg" hidden>🏳️ End game</button></div>
 <div id="kb"></div>
 </div>
 <div id="chat" hidden><div id="chh"><b>Taunts</b><button id="chx" aria-label="Close chat">✕</button></div><div id="chl" aria-live="polite"></div><div id="qt"></div><label id="aut"><input type="checkbox" id="auc" checked> Auto-taunt when I steal</label><div id="chf"><input id="chi" maxlength="200" placeholder="Taunt your friend" autocomplete="off" enterkeyhint="send" aria-label="Message"><button id="chs">Send</button></div></div>
@@ -194,8 +201,12 @@ for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!white(r,c))continue;
 build(pn0);
 
 const API="/api/game";
-const newStat=()=>({bs:[null,null],ff:[null,null],fx:[0,0],sc:[0,0]});
+// Award bookkeeping. sc = steals made, fx = other player's wrong letters fixed, fb = who placed the last letter,
+// hm = score at the halfway mark (head to head), t3 = best triple steal, sf = words stolen from each player,
+// wb = words won back, bb = biggest word placed in one turn (full word mode).
+const newStat=()=>({sc:[0,0],fx:[0,0],fb:null,hm:null,t3:[null,null],sf:[[],[]],wb:[[],[]],bb:[null,null]});
 let L,turn,left,score,solved,cur,pend,award,PP,msg,over,overShown,note="",online=null,timer=null,lastPopId=0,MODE="three",PC=0,lastPingAt=0,PS=0,GN=1,TALLY=[0,0,0],STAT=newStat(),overAt=0;
+let RACE=false,rmsg="";
 let TM=[0,0],MYMS=0,TE=0,HQ=[0,0],HU=0,DNO=0,RD=[false,false],SA=0,OFF=0,T0=0,PRAC=null,BOTACT=false,botT=null;
 const setNames=()=>{NAMES=[PN[0]||"Player 1",PN[1]||"Player 2"]};
 const cleanName=t=>String(t||"").replace(/[\u0000-\u001f<>&"]/g," ").replace(/\s+/g," ").trim().slice(0,16);
@@ -210,65 +221,119 @@ function askName(next){let v="";try{v=cleanName(localStorage.getItem("kc-name"))
  cp.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){const t=e.target.closest("[data-c]");if(t){e.preventDefault();c=+t.dataset.c;paint();const f=cp.querySelector('[data-c="'+c+'"]');if(f)f.focus()}}};
  inp.oninput=paint;paint()}
 const pd=i=>DN[DIR[i]==="A"?0:1];
-const myTurn=()=>gateOpen()&&(BOTACT||(!online?(!PRAC||MODE==="h2h"||turn===0):(MODE==="h2h"||turn===online.seat)));
+const myTurn=()=>gateOpen()&&(BOTACT||RACE||(!online?(!PRAC||MODE==="h2h"||turn===0):(MODE==="h2h"||turn===online.seat)));
 const me=()=>online?online.seat:(PRAC?0:turn);
 const viewer=()=>online?online.seat:(PRAC?0:turn);
-function start(){TM=[0,0];MYMS=0;TE=0;HQ=[0,0];HU=0;DNO=(!HASHP&&pn===pn0&&GN===1&&!PRAC)?DAYNO:0;L=Array.from({length:N},()=>Array(N).fill(null));turn=0;left=3;score=[0,0];solved=new Set();pend=[];award=Array(slots.length).fill(null);PP=[];msg="";over=false;overShown=false;PC=0;PS=0;STAT=newStat();pick(null)}
-const mine=()=>slots.filter(s=>s.dir===DIR[viewer()]&&!solved.has(s));
+function start(){TM=[0,0];MYMS=0;TE=0;HQ=[0,0];HU=0;DNO=(!HASHP&&pn===pn0&&GN===1&&!PRAC)?DAYNO:0;L=Array.from({length:N},()=>Array(N).fill(null));turn=0;left=3;score=[0,0];solved=new Set();pend=[];award=Array(slots.length).fill(null);PP=[];msg="";over=false;overShown=false;PC=0;PS=0;STAT=newStat();RACE=false;rmsg="";pick(null)}
+const myWords=()=>slots.filter(s=>s.dir===DIR[viewer()]);
+const mine=()=>myWords().filter(s=>!solved.has(s));
 const isP=(r,c)=>pend.findIndex(p=>p.r===r&&p.c===c);
 const at=(r,c)=>["A","D"].map(d=>cw[r+","+c][d]).filter(Boolean);
 const canTry=(r,c)=>{const v=L[r][c];return !v||isP(r,c)>=0||v.a===me()||at(r,c).some(s=>solved.has(s))};
-function pick(w){const l=mine();w=w||l[0];if(!w){cur=null;return}cur={w,cell:w.cells.find(([r,c])=>!L[r][c])||w.cells[0]}}
+function pick(w){const l=mine();w=w||l[0]||myWords()[0];if(!w){cur=null;return}cur={w,cell:w.cells.find(([r,c])=>!L[r][c])||w.cells[0]}}
 function sel(r,c){const w=cw[r+","+c][DIR[viewer()]];if(!w)return;cur={w,cell:[r,c]};msg="";render()}
-function cycle(d){const l=mine();if(!l.length)return;let i=l.indexOf(cur&&cur.w);i=(i+d+l.length)%l.length;pick(l[i]);render()}
-function type(ch){if(over||!cur||!myTurn()||(online&&!online.joined))return;const [r,c]=cur.cell;if(MODE==="h2h")return typeH(ch);
+// The ‹ › arrows (on screen) and the left/right arrow keys: next or previous word.
+// Unfinished words land on their first open square. Once everything is filled, every word can be visited and lands on its first square.
+function cycle(d){const all=myWords();if(!all.length)return;const open=mine(),pool=open.length?open:all,ci=cur?all.indexOf(cur.w):-1;let t=null;
+ if(ci<0)t=d>0?pool[0]:pool[pool.length-1];
+ else for(let k=1;k<=all.length;k++){const w=all[(((ci+d*k)%all.length)+all.length)%all.length];if(pool.includes(w)){t=w;break}}
+ if(!t)return;pick(t);render()}
+function type(ch){if(over||!cur||!myTurn()||(online&&!online.joined))return;const [r,c]=cur.cell;if(MODE==="h2h"&&!RACE)return typeH(ch);const P=me();
  if(L[r][c]&&L[r][c].h&&isP(r,c)<0){msg="That letter is a hint, and it’s already right.";return render()}
  if(isP(r,c)<0){
-  if(MODE==="three"&&pend.length>=3){msg="That’s your 3 letters. Tap one you placed to change it, or tap Submit.";return render()}
+  if(MODE==="three"&&!RACE&&pend.length>=3){msg="That’s your 3 letters. Tap one you placed to change it, or tap Submit.";return render()}
+  if(MODE==="word"&&!RACE&&pend.length&&cur.w!==pendWord()){msg="Full word mode: one word per turn. Finish the word you started, or tap Submit.";return render()}
   if(!canTry(r,c)){msg="That letter is your friend’s. It can only change once its word is full.";return render()}
   pend.push({r,c,prev:L[r][c]})}
- L[r][c]={ch,o:turn,a:turn,t:Date.now()};left=3-pend.length;msg="";
+ L[r][c]={ch,o:P,a:P,t:Date.now()};left=Math.max(0,3-pend.length);msg="";rmsg="";
  const w=cur.w,n=w.cells.length,k=w.cells.findIndex(([x,y])=>x===r&&y===c);
- for(let j=1;j<n;j++){const q=w.cells[(k+j)%n];if(!L[q[0]][q[1]]){cur.cell=q;break}}
+ if(RACE)cur.cell=w.cells[(k+1)%n];else for(let j=1;j<n;j++){const q=w.cells[(k+j)%n];if(!L[q[0]][q[1]]){cur.cell=q;break}}
  render()}
+const pendWord=()=>pend.length?cw[pend[0].r+","+pend[0].c][DIR[viewer()]]:null;
 function back(){if(over||!myTurn()||!pend.length)return;let i=cur?isP(cur.cell[0],cur.cell[1]):-1;if(i<0)i=pend.length-1;
- const p=pend.splice(i,1)[0];L[p.r][p.c]=p.prev;left=3-pend.length;cur={w:cw[p.r+","+p.c][DIR[turn]],cell:[p.r,p.c]};msg="";render()}
+ const p=pend.splice(i,1)[0];L[p.r][p.c]=p.prev;left=Math.max(0,3-pend.length);cur={w:cw[p.r+","+p.c][DIR[viewer()]],cell:[p.r,p.c]};msg="";rmsg="";render()}
 const nid=()=>++PC,sg=n=>(n<0?"−":"+")+Math.abs(n);
 const isOver=()=>L.every((row,r)=>row.every((v,c)=>G[r][c]==="#"||(v&&v.ch===G[r][c])));
 // Scores whatever the letters in pl just did, for player P. Used by Submit and by head to head moves.
-function settle(P,pl){const before=[score[0],score[1]];let locked=0;const cleared=[],corr=[],stolen=[];
+function settle(P,pl){const before=[score[0],score[1]];let locked=0;const cleared=[],corr=[],stolen=[],stolenIdx=[],done=[];
  // a letter typed over an already-correct letter changes nothing
  pl.forEach(p=>{if(!p.prev)return;const t=G[p.r][p.c];if(p.prev.ch===t){L[p.r][p.c]=p.prev;locked++}else if(L[p.r][p.c].ch===t)corr.push(p)});
  // fixing a wrong letter wipes every wrong letter in that word
  corr.forEach(p=>at(p.r,p.c).filter(s=>solved.has(s)).forEach(s=>s.cells.forEach(([x,y])=>{if(L[x][y]&&L[x][y].ch!==G[x][y]){L[x][y]=null;cleared.push([x,y])}})));
- // fixing a letter your friend got wrong earns a small bonus
- corr.forEach(p=>{if(p.prev.a!==P){score[P]+=3;STAT.fx[P]++}});
+ // fixing a letter your friend got wrong earns a small bonus. It also counts toward Most corrections, and only for a real wrong letter that is now right.
+ corr.forEach(p=>{if(p.prev.a!==P&&p.prev.a!==2){score[P]+=3;STAT.fx[P]++}});
  // any word that lost a letter gives its points back
  const und=new Set();cleared.forEach(([x,y])=>at(x,y).forEach(w=>{if(solved.has(w))und.add(w)}));
  und.forEach(w=>{const i=slots.indexOf(w),a=award[i];solved.delete(w);if(a){score[a.w]-=a.p;award[i]=null}});
- // full words score as if correct
- slots.forEach((w,i)=>{if(!solved.has(w)&&w.cells.every(([x,y])=>L[x][y])){const st=w.dir!==DIR[P],pt=(st?15:10)+w.cells.length;score[P]+=pt;solved.add(w);award[i]={w:P,p:pt};
-  const txt=w.cells.map(([x,y])=>L[x][y].ch).join(""),ts=w.cells.map(([x,y])=>L[x][y]).filter(v=>v.a===P&&v.t).map(v=>v.t);
-  if(ts.length>=3){const ms=Math.max(...ts)-Math.min(...ts),f=STAT.ff[P];if(ms<=60000&&(!f||ms<f.ms))STAT.ff[P]={ms,w:txt}}
-  if(st){const b=STAT.bs[P];if(!b||pt>b.pts)STAT.bs[P]={pts:pt,w:txt};(STAT.sc=STAT.sc||[0,0])[P]++;stolen.push(txt);w.cells.forEach(([x,y])=>{L[x][y].o=P})}}});
- return{locked,cleared,corr,stolen,d:[score[0]-before[0],score[1]-before[1]]}}
+ // full words score as if correct. k=1 marks a word that was completed with every letter right (awards only count those).
+ slots.forEach((w,i)=>{if(!solved.has(w)&&w.cells.every(([x,y])=>L[x][y])){const st=w.dir!==DIR[P],pt=(st?15:10)+w.cells.length;score[P]+=pt;solved.add(w);
+  const okc=w.cells.every(([x,y])=>L[x][y].ch===G[x][y]);award[i]={w:P,p:pt,k:okc?1:0};done.push(i);
+  if(st){const txt=w.cells.map(([x,y])=>L[x][y].ch).join("");(STAT.sc=STAT.sc||[0,0])[P]++;stolen.push(txt);stolenIdx.push(i);const sf=STAT.sf[1-P];if(!sf.includes(i))sf.push(i);w.cells.forEach(([x,y])=>{L[x][y].o=P})}
+  else{const sf=STAT.sf[P],k=sf.indexOf(i);if(k>=0){sf.splice(k,1);if(!STAT.wb[P].includes(i))STAT.wb[P].push(i)}}}});
+ // head to head: remember the score when the grid is half full (for the Comeback award)
+ if(MODE==="h2h"&&!STAT.hm){let f=0,t=0;for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!white(r,c))continue;t++;if(L[r][c])f++}if(f*2>=t)STAT.hm=score.slice()}
+ return{locked,cleared,corr,stolen,stolenIdx,done,d:[score[0]-before[0],score[1]-before[1]]}}
 function mkPops(P,r,last){const Q=1-P,d=r.d,pops=[];
  if(last){if(r.stolen.length&&d[P]>=0)pops.push({id:nid(),by:P,txt:sg(d[P]),o:P,r:last[0],c:last[1],k:"stl",nm:NAMES[P],wd:r.stolen});
   else pops.push({id:nid(),by:P,txt:sg(d[P]),o:P,r:last[0],c:last[1],k:d[P]<0?"ng":""})}
  if(d[Q]<0&&r.cleared.length)pops.push({id:nid(),by:P,txt:sg(d[Q]),o:Q,r:r.cleared[0][0],c:r.cleared[0][1],k:"ng"});
  return pops}
 function submit(){if(over||!myTurn()||(online&&!online.joined))return;
+ if(RACE){raceSubmit();return}
  const P=turn,Q=1-P,last=pend.length?[pend[pend.length-1].r,pend[pend.length-1].c]:null;
  const r=settle(P,pend),d=r.d,steal=r.stolen.length>0,pops=mkPops(P,r,last);
+ // award bookkeeping for this turn
+ if(MODE==="three"&&r.stolenIdx.length>=3&&r.stolenIdx.length>(STAT.t3[P]||[]).length)STAT.t3[P]=r.stolenIdx.slice();
+ if(MODE==="word"&&pend.length){const pw=cw[pend[0].r+","+pend[0].c][DIR[P]],pi=slots.indexOf(pw);if(pw&&r.done.includes(pi)&&pend.length-r.locked===pw.cells.length&&pw.cells.length>(STAT.bb[P]?STAT.bb[P].n:0))STAT.bb[P]={n:pw.cells.length,i:pi}}
  if(steal&&d[P]>=0)autoTaunt();
  msg=NAMES[P]+" "+(d[P]<0?"lost "+Math.abs(d[P]):"scored "+d[P])+(steal?" with a steal":"")+"."+(r.cleared.length?" Wrong letters were removed from a word.":"")+(r.corr.some(p=>p.prev.a!==P)?" +3 for each of "+NAMES[Q]+"’s wrong letters fixed.":"");
  over=isOver();if(over&&!TE)TE=srvNow();
+ if(over){if(STAT.fb==null)STAT.fb=P}else raceCheck();
  PS=pend.length?0:PS+1;
  if(PS>=2){PS=0;const hc=giveHint();if(hc){pops.push({id:nid(),by:P,txt:"💡",o:P,r:hc[0],c:hc[1],k:"hn"});msg+=" Nobody played, so a hint letter was added."}}
  PP=pops;lastPopId=PC;pend=[];left=3;if(!over)turn=Q;
  sync();
  if(r.locked)msg+=" "+r.locked+" of your letters "+(r.locked>1?"were":"was")+" already right, so nothing changed.";
  pick(null);render();showPops(pops);if(PRAC&&!over&&turn===1)botTurn()}
+/* ---------- grid full but wrong: both players race to fix it ---------- */
+const gridFull=()=>L.every((row,r)=>row.every((v,c)=>G[r][c]==="#"||!!v));
+const RACETXT="The puzzle has an error. You can both change letters now. The first correct Submit takes the points.";
+function flash(t){const el=document.getElementById("toast");el.innerHTML="";const d=document.createElement("div");d.className="tmsg";d.style.background="#B3173B";d.style.color="#fff";d.textContent="⚠️ "+t;el.appendChild(d);setTimeout(()=>d.remove(),6000);sfx("neg");buzz(120)}
+function raceCheck(){if(over||RACE||!gridFull()||isOver())return false;RACE=true;rmsg="";PS=0;flash("The puzzle has an error! The grid is full, but something is wrong. You can both fix it now.");if(PRAC)botRace();return true}
+// Every word that held a wrong letter gives its points back; the player who submits the correct grid takes them (+3 for each of the friend's wrong letters fixed).
+function finishRace(P,pl){const Q=1-P,before=[score[0],score[1]],stolen=[];
+ const was=(x,y)=>{const p=pl.find(q=>q.r===x&&q.c===y);return p?p.prev:L[x][y]};
+ const bad=[];slots.forEach((w,i)=>{if(w.cells.some(([x,y])=>{const v=was(x,y);return !v||v.ch!==G[x][y]}))bad.push(i)});
+ pl.forEach(p=>{if(p.prev&&p.prev.ch!==G[p.r][p.c]&&p.prev.a!==P&&p.prev.a!==2&&L[p.r][p.c].ch===G[p.r][p.c]){score[P]+=3;STAT.fx[P]++}});
+ bad.forEach(i=>{const w=slots[i],a=award[i];if(a)score[a.w]-=a.p;const st=w.dir!==DIR[P],pt=(st?15:10)+w.cells.length;score[P]+=pt;award[i]={w:P,p:pt,k:1};solved.add(w);
+  w.cells.forEach(([x,y])=>{L[x][y].o=P});if(st){(STAT.sc=STAT.sc||[0,0])[P]++;stolen.push(w.ans)}});
+ const d=[score[0]-before[0],score[1]-before[1]],last=pl.length?[pl[pl.length-1].r,pl[pl.length-1].c]:null,pops=[];
+ if(stolen.length)pops.push({id:nid(),by:P,txt:sg(d[P]),o:P,r:0,c:0,k:"stl",nm:NAMES[P],wd:stolen});
+ else if(last)pops.push({id:nid(),by:P,txt:sg(d[P]),o:P,r:last[0],c:last[1],k:d[P]<0?"ng":""});
+ if(d[Q]<0&&bad.length){const c0=slots[bad[0]].cells[0];pops.push({id:nid(),by:P,txt:sg(d[Q]),o:Q,r:c0[0],c:c0[1],k:"ng"})}
+ return{d,pops,bad:bad.length}}
+const raceMsg=(P,n)=>NAMES[P]+" fixed the grid first and took the points for "+n+(n===1?" word":" words")+".";
+async function raceSubmit(){if(!RACE||over)return;const P=me();
+ if(!pend.length){rmsg="Change a letter first, then tap Submit.";return render()}
+ if(!isOver()){rmsg="Not yet. The grid still has an error somewhere.";return render()}
+ // keep a copy, so everything can be put back if the other player gets there first
+ const bk={L:JSON.parse(JSON.stringify(L)),score:score.slice(),solved:new Set(solved),award:JSON.parse(JSON.stringify(award)),STAT:JSON.parse(JSON.stringify(STAT)),pend:pend.slice(),TE,PP:PP.slice(),msg};
+ const r=finishRace(P,pend.slice());pend=[];if(!TE)TE=srvNow();STAT.fb=P;PP=r.pops;lastPopId=PC;const txt=raceMsg(P,r.bad);
+ if(online){const st=JSON.parse(JSON.stringify(snap()));st.over=true;st.rc=0;st.msg=txt;st.te=TE;
+  try{const j=await post({action:"push",code:online.code,token:online.token,version:online.ver,state:st});online.ver=j.version;lastPopId=Math.max(lastPopId,st.pc)}
+  catch(e){L=bk.L;score=bk.score;solved=bk.solved;award=bk.award;STAT=bk.STAT;pend=bk.pend;TE=bk.TE;PP=bk.PP;msg=bk.msg;
+   if(e.status===409||e.status===403){try{await pollOnce(true)}catch(x){}}else note="Connection problem. Tap Submit to try again.";
+   render();return}}
+ over=true;RACE=false;msg=txt;rmsg="";pick(null);render();showPops(r.pops);if(online)pollOnce().catch(()=>{})}
+function botRace(){clearTimeout(botT);if(!PRAC||!RACE||over)return;const ms=[26000,15000,7000][PRAC.lvl]*(.7+Math.random()*.6);
+ botT=setTimeout(()=>{if(!PRAC||!RACE||over)return;
+  // the computer works from the board as it stood, not from letters you haven't submitted
+  pend.slice().reverse().forEach(p=>{L[p.r][p.c]=p.prev});pend=[];
+  const pl=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!white(r,c))continue;const v=L[r][c];if(!v||v.ch!==G[r][c]){pl.push({r,c,prev:v});L[r][c]={ch:G[r][c],o:1,a:1,t:Date.now()}}}
+  if(!pl.length)return;
+  const res=finishRace(1,pl);over=true;RACE=false;if(!TE)TE=srvNow();STAT.fb=1;PP=res.pops;lastPopId=PC;msg=raceMsg(1,res.bad);rmsg="";pick(null);render();showPops(res.pops)},ms)}
+// Safety valve: if nobody can find the error, either player can end the game with the scores as they are.
+function endGame(){ask("<h1>End the game?</h1><p>If nobody can find the error, the game can end here. The scores stay as they are.</p>",[["End game",()=>{pend.slice().reverse().forEach(p=>{L[p.r][p.c]=p.prev});pend=[];over=true;RACE=false;if(!TE)TE=srvNow();msg="The game ended with the error unsolved.";PP=[];clearTimeout(botT);sync();pick(null);render()}],["Keep playing",null,1]])}
 /* ---------- head to head: every letter is its own move ---------- */
 const hintCells=()=>{const c=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++){if(!white(r,k)||L[r][k])continue;if(at(r,k).every(w=>w.cells.some(([x,y])=>(x!==r||y!==k)&&!L[x][y])))c.push([r,k])}return c};
 // A hint is a correct letter in an empty square, never one that would finish a word.
@@ -287,7 +352,7 @@ function typeH(ch){const [r,c]=cur.cell,v=L[r][c];
  if(!canTry(r,c)){msg="That letter is your friend’s. It can only change once its word is full.";return render()}
  if(v&&v.ch===ch){adv(r,c);return render()}
  const m={r,c,ch,t:Date.now()};if(online){online.act=Date.now();online.q.push(m)}const pops=applyMove(m);msg="";if(pops.some(p=>p.k==="stl"))autoTaunt();PP=PP.concat(pops).slice(-8);
- adv(r,c);over=isOver();if(over&&!TE)TE=srvNow();if(solved.has(cur.w)&&!over)pick(null);
+ adv(r,c);over=isOver();if(over&&!TE)TE=srvNow();if(over&&STAT.fb==null)STAT.fb=me();else if(!online)raceCheck();if(solved.has(cur.w)&&!over)pick(null);
  render();showPops(pops);if(online)flushH()}
 async function flushH(){if(online.pushing)return;online.pushing=true;
  const Q="?code="+encodeURIComponent(online.code)+"&token="+encodeURIComponent(online.token);
@@ -296,7 +361,7 @@ async function flushH(){if(online.pushing)return;online.pushing=true;
    for(let t=0;t<5&&!done;t++){
     const j=await call(Q,{cache:"no-store"});online.ver=j.version;applySnap(j.state,true);
     if(over){online.q.length=0;done=true;break}
-    const pops=[];mv.forEach(m=>pops.push(...applyMove(m)));PP=PP.concat(pops).slice(-8);over=isOver();if(over&&!TE)TE=srvNow();
+    const pops=[];mv.forEach(m=>pops.push(...applyMove(m)));PP=PP.concat(pops).slice(-8);over=isOver();if(over&&!TE)TE=srvNow();if(over&&STAT.fb==null)STAT.fb=online.seat;else raceCheck();
     const st=JSON.parse(JSON.stringify(snap()));
     online.q.forEach(m=>applyMove(m));render();
     try{const r=await post({action:"push",code:online.code,token:online.token,version:online.ver,state:st});online.ver=r.version;lastPopId=Math.max(lastPopId,st.pc);done=true}
@@ -319,12 +384,12 @@ function ask(html,btns){const o=document.getElementById("ovl"),b=document.getEle
  const f=b.querySelector("button");if(f)f.focus()}
 const show=(html,label,fn)=>ask(html,[[label,fn]]);
 const MN={three:"Three letters",word:"Full word",h2h:"Head to head"};
-function rulesHTML(){const a=MODE==="h2h"?"There are no turns. You and your friend type at the same time, and a word scores the moment its last letter goes in.":"On your turn, place "+(MODE==="word"?"as many letters as you like":"up to 3 letters")+", then tap Submit. Your letters stay private until then.";
- return "<p style=\"color:var(--mut);margin:0\">Mode: "+MN[MODE]+"</p><ul><li>"+a+"</li><li>Finish a word to score 10 + 1 per letter.</li><li>Finish a word in your friend’s direction to steal it: 15 + 1 per letter, and the word turns your color.</li><li>Wrong letters aren’t marked, and a full word scores as if it were right.</li><li>When anyone fixes a wrong letter, every wrong letter in that word disappears and its points are taken back.</li><li>Fixing your friend’s wrong letter earns 3 points.</li><li>You can change your own letters, and your friend’s once their word is full.</li><li>"+(MODE==="h2h"?"Tap 💡 and, when your friend agrees, a correct letter appears (3 per game).":"If you both pass in a row, a hint letter appears.")+" A hint never finishes a word.</li></ul>"}
+function rulesHTML(){const a=MODE==="h2h"?"There are no turns. You and your friend type at the same time, and a word scores the moment its last letter goes in.":(MODE==="word"?"On your turn, fill in one word, and only one word, then tap Submit. Your letters stay private until then.":"On your turn, place up to 3 letters, then tap Submit. Your letters stay private until then.");
+ return "<p style=\"color:var(--mut);margin:0\">Mode: "+MN[MODE]+"</p><ul><li>"+a+"</li><li>Finish a word to score 10 + 1 per letter.</li><li>Finish a word in your friend’s direction to steal it: 15 + 1 per letter, and the word turns your color.</li><li>Wrong letters aren’t marked, and a full word scores as if it were right.</li><li>When anyone fixes a wrong letter, every wrong letter in that word disappears and its points are taken back.</li><li>Fixing your friend’s wrong letter earns 3 points.</li><li>You can change your own letters, and your friend’s once their word is full.</li><li>If the grid fills up but something is wrong, you both play at once. The first to submit a correct grid takes the points for the wrong words.</li><li>"+(MODE==="h2h"?"Tap 💡 and, when your friend agrees, a correct letter appears (3 per game).":"If you both pass in a row, a hint letter appears.")+" A hint never finishes a word.</li></ul>"}
 function render(){
  document.body.classList.toggle("gate",!gateOpen());
- const my=myTurn(),vw=viewer();left=3-pend.length;
- document.getElementById("scores").innerHTML=[0,1].map(i=>'<div class="chip p'+i+(i===turn&&!over&&MODE!=="h2h"?" on":"")+'"><div class="av">'+av(i,54)+'</div><div class="ct"><small>'+NAMES[i]+(online&&i===online.seat?" (you)":"")+(TALLY[i]?" · "+TALLY[i]+" 🏆":"")+'</small><b>'+score[i]+'</b> <small class="dr">'+pd(i)+'</small>'+(i===turn&&!over&&MODE==="three"?'<div class="left" aria-label="'+left+' letters left">'+"●".repeat(left)+"○".repeat(3-left)+"</div>":"")+"</div></div>").join("");
+ const my=myTurn(),vw=viewer();left=Math.max(0,3-pend.length);
+ document.getElementById("scores").innerHTML=[0,1].map(i=>'<div class="chip p'+i+(i===turn&&!over&&!RACE&&MODE!=="h2h"?" on":"")+'"><div class="av">'+av(i,54)+'</div><div class="ct"><small>'+NAMES[i]+(online&&i===online.seat?" (you)":"")+(TALLY[i]?" · "+TALLY[i]+" 🏆":"")+'</small><b>'+score[i]+'</b> <small class="dr">'+pd(i)+'</small>'+(i===turn&&!over&&!RACE&&MODE==="three"?'<div class="left" aria-label="'+left+' letters left">'+"●".repeat(left)+"○".repeat(3-left)+"</div>":"")+"</div></div>").join("");
  let h="";for(let r=0;r<N;r++)for(let c=0;c<N;c++){const k=r+","+c;
   if(!white(r,c)){h+='<div class="c k"></div>';continue}
   const v=L[r][c],pn=isP(r,c)>=0,isCur=cur&&cur.cell[0]===r&&cur.cell[1]===c,inW=cur&&cur.w.cells.some(([x,y])=>x===r&&y===c);
@@ -334,23 +399,34 @@ function render(){
  const cl=document.getElementById("clue");cl.className="p"+vw;
  cl.innerHTML=cur?'<button class="nav" aria-label="Previous word">‹</button><div><small>'+cur.w.num+" "+DN[cur.w.dir==="A"?0:1]+" · "+cur.w.cells.length+" letters</small>"+cur.w.clue+'</div><button class="nav" aria-label="Next word">›</button>':(over?"<div>Game over.</div>":"<div>No words left to try.</div>");
  if(cur){const b=cl.querySelectorAll(".nav");b[0].onclick=()=>cycle(-1);b[1].onclick=()=>cycle(1)}
- document.getElementById("msg").textContent=note||msg||(!my&&!over?"Waiting for "+NAMES[turn]+"…":"");
- const eb=document.getElementById("end");if(eb){eb.hidden=MODE==="h2h";eb.disabled=!my||over;eb.textContent="Submit"+(pend.length?" ("+pend.length+")":"")}
+ document.getElementById("msg").textContent=note||(RACE&&!over?(rmsg||RACETXT):(msg||(!my&&!over?"Waiting for "+NAMES[turn]+"…":"")));
+ const eb=document.getElementById("end");if(eb){eb.hidden=MODE==="h2h"&&!RACE;eb.disabled=!my||over;eb.textContent="Submit"+(pend.length?" ("+pend.length+")":"")}
  tools();paintClock();hintSync();
  if(over&&!overShown){overShown=true;overAt=Date.now();gameOverUI()}}
 const mc=(i,c,x)=>'<div class="mc '+(c||"")+'">'+(i||"")+(x||"")+"</div>",ty=(ch,d)=>'<b style="animation-delay:'+d+'s">'+ch+"</b>",sw=(a,b)=>'<b class="a">'+a+'</b><b class="n">'+b+"</b>";
-const stealDemo=()=>{const cell=(t,r,c,cl)=>'<div class="mc '+cl+'" style="grid-row:'+r+';grid-column:'+c+'">'+t+"</div>",tb=(ch,n)=>'<b class="t'+n+'">'+ch+"</b>";
- return '<div class="sg">'+cell(tb("C",1),1,4,"me")+cell("S",2,1,"ow")+cell("T",2,2,"ow")+cell("E",2,3,"ow")+cell(tb("A",2),2,4,"me")+cell("L",2,5,"ow")+cell(tb("T",3),3,4,"me")+'</div><div class="spw"><div class="sp st p0"><span class="sc"><small>Alex stole STEAL</small><b>+33</b></span></div></div>'};
-function TUTS(){const h=MODE==="h2h",lim=MODE==="three"?" You can place up to 3 letters a turn.":MODE==="word"?" Place as many letters as you like on your turn.":" There are no turns: you and your friend type at the same time.";
- const t0=["Pick a square and type","<div class=\"mg\">"+mc(ty("S",.4),"cu")+mc(ty("U",1.2))+mc(ty("N",2))+mc()+mc()+"</div>","Tap a square in one of your words, then type. The pulsing square is where your next letter goes."+lim];
- const chg=["Change your mind","<div class=\"mg\">"+mc("C")+mc("A")+mc(sw("R","T"))+"</div>","Tap a letter you placed and type over it, or use ⌫ to take it back. Nothing counts until you submit."];
- const sub=["Submit","<div class=\"mg\">"+mc("C")+mc("A")+mc("T",0,'<span class="mp" style="color:var(--p1)">+13</span>')+'</div><div style="text-align:center"><span class="mb">Submit</span></div>',"Tap Submit to end your turn. Words you finish score 10 + 1 per letter, and the points pop up over your last letter."];
- const scr=["Words score instantly","<div class=\"mg\">"+mc("C")+mc("A")+mc("T",0,'<span class="mp" style="color:var(--p1)">+13</span>')+"</div>","A word scores the moment its last letter goes in, and the points pop up over your last letter. Be quick!"];
+const dmw=h=>'<div style="'+(viewer()===1?"--me:var(--p2);--met:var(--p2t);--oc:var(--p1);--ot:var(--p1t)":"--me:var(--p1);--met:var(--p1t);--oc:var(--p2);--ot:var(--p2t)")+'">'+h+"</div>";
+const sgd=h=>'<div class="sg">'+h+"</div>",gcell=(t,r,c,cl)=>'<div class="mc '+(cl||"")+'" style="grid-row:'+r+";grid-column:"+c+'">'+t+"</div>",tb=(ch,n)=>'<b class="t'+n+'">'+ch+"</b>",dpop=(t,cl)=>'<span class="mp'+(cl?" "+cl:"")+'" style="color:var(--me)">'+t+"</span>";
+const subBtn='<div class="spw"><span class="mb">Submit</span></div>';
+// All tutorial animations share one 5-wide grid.
+const stealDemo=()=>dmw(sgd(gcell(tb("C",1),1,4,"me")+gcell("S",2,1,"ow")+gcell("T",2,2,"ow")+gcell("E",2,3,"ow")+gcell(tb("A",2),2,4,"me")+gcell("L",2,5,"ow")+gcell(tb("T",3),3,4,"me"))+'<div class="spw"><div class="sp st" style="color:var(--me)"><span class="sc"><small>'+NAMES[viewer()]+' stole STEAL</small><b>+33</b></span></div></div>');
+const demoType=()=>dmw(sgd(gcell(tb("S",1),2,1,"cu")+gcell(tb("U",2),2,2)+gcell(tb("N",3),2,3)+gcell("",2,4)+gcell("",2,5)));
+const demoWord=()=>dmw(sgd(gcell(tb("S",1),2,1,"cu")+gcell(tb("T",2),2,2)+gcell(tb("E",3),2,3)+gcell(tb("A",4),2,4)+gcell(tb("L",5)+dpop("+15","late"),2,5))+subBtn);
+const demoChange=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell(sw("R","T"),2,3)));
+const demoSubmit=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell("T"+dpop("+13"),2,3))+subBtn);
+const demoScore=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell(tb("T",3)+dpop("+13"),2,3)));
+const demoFix=()=>dmw(sgd(gcell("P",2,1)+gcell(sw("X","L"),2,2)+gcell("A",2,3)+gcell(sw("Z","")+dpop("−13","ng"),2,4)+gcell("E",2,5)));
+const demoHint=()=>dmw(sgd(gcell("C",2,1)+gcell("L",2,2)+gcell(tb("U","h")+dpop("💡"),2,3)+gcell("",2,4)+gcell("S",2,5))+'<div class="spw"><div class="tt">💡 Hint &nbsp; ○ ○ ○</div></div>');
+function TUTS(){const h=MODE==="h2h",lim=MODE==="three"?" You can place up to 3 letters a turn.":MODE==="word"?" On your turn you can fill in one word, and only one.":" There are no turns: you and your friend type at the same time.";
+ const t0=["Pick a square and type",demoType(),"Tap a square in one of your words, then type. The pulsing square is where your next letter goes."+lim];
+ const ow=["One word a turn",demoWord(),"In Full word mode you can fill in one word on your turn, and only one. Tap Submit when it’s done."];
+ const chg=["Change your mind",demoChange(),"Tap a letter you placed and type over it, or use ⌫ to take it back. Nothing counts until you submit."];
+ const sub=["Submit",demoSubmit(),"Tap Submit to end your turn. Words you finish score 10 + 1 per letter, and the points pop up over your last letter."];
+ const scr=["Words score instantly",demoScore(),"A word scores the moment its last letter goes in, and the points pop up over your last letter. Be quick!"];
  const stl=["Steal a word",stealDemo(),"Finish a word in your friend’s direction to steal it: 15 + 1 per letter, and the whole word turns your color. A popover shows who stole what, with the points you just earned."];
- const fix=["Fix a mistake","<div class=\"mg\">"+mc("P")+mc(sw("X","L"))+mc("A")+mc(sw("Z",""),0,'<span class="mp ng" style="color:var(--p1)">−13</span>')+mc("E")+"</div>","Wrong letters aren’t marked. If you or your friend fix one, every wrong letter in that word disappears and the points it earned are taken back. Fixing a letter your friend got wrong earns you 3 points."];
- const hnt=["Hints","<div class=\"tt\">💡 Hint &nbsp; ○ ○ ○</div>","Stuck? Tap 💡. When you both tap it, a correct letter appears for both of you. A hint never finishes a word, and each game has 3."];
+ const fix=["Fix a mistake",demoFix(),"Wrong letters aren’t marked. If you or your friend fix one, every wrong letter in that word disappears and the points it earned are taken back. Fixing a letter your friend got wrong earns you 3 points."];
+ const hnt=["Hints",demoHint(),"Stuck? Tap 💡. When you both tap it, a correct letter appears for both of you. A hint never finishes a word, and each game has 3."];
  const tnt=["Taunt","<div class=\"tt\">💬 Nice try! 😏</div>","Taunt your friend any time, with a one-tap taunt or your own words. Messages pop up at the top for a few seconds. Swipe one away to dismiss it."];
- return h?[t0,scr,stl,fix,hnt,tnt]:[t0,chg,sub,stl,fix,tnt]}
+ return h?[t0,scr,stl,fix,hnt,tnt]:MODE==="word"?[t0,ow,chg,sub,stl,fix,tnt]:[t0,chg,sub,stl,fix,tnt]}
 function tut(i,skip,done){const T=TUTS(),t=T[i],last=i===T.length-1;
  ask("<h1>"+t[0]+"</h1>"+t[1]+"<p>"+t[2]+'</p><p style="color:var(--mut);font-size:13px">'+(i+1)+" of "+T.length+"</p>",last?[["Got it",done||null]]:[["Next",()=>tut(i+1,skip,done),0,1],[skip||"Close",done||null,1]])}
 function tutAsk(done){done=done||readyScreen;ask("<h1>New to KleptoCross?</h1><p>A short animated tour shows every move.</p>",[["View tutorial",()=>tut(0,"Skip",done),0,1],["Skip",done,1]])}
@@ -363,7 +439,7 @@ function startMode(m){MODE=m;
  else askName(createGame)}
 function menu(){ask("<h1>KleptoCross</h1><p>"+(HASHP?"Puzzle "+(pn+1)+" of "+PZ.length:"Daily puzzle #"+DAYNO)+". You’ll be Player 1. One of you solves the Across clues and the other the Down clues, chosen at random. Pick a game mode:</p>",
  [[MB("Three letters","Up to 3 letters a turn. More strategy."),()=>startMode("three")],
-  [MB("Full word","Place as many letters as you like on your turn."),()=>startMode("word")],
+  [MB("Full word","One full word per turn."),()=>startMode("word")],
   [MB("Head to head","No turns. You both type at once. More speed."),()=>startMode("h2h")],
   [MB("Practice vs computer","Play alone and learn how steals work."),practiceMenu,1]])}
 
@@ -372,12 +448,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function call(q,opt){const r=await fetch(API+q,opt);let j={};try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error(j.error||"http "+r.status);e.status=r.status;throw e}return j}
 const post=b=>call("",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});
 const saved={get(c){try{return JSON.parse(localStorage.getItem("cd-"+c))}catch(e){return null}},set(c,v){try{localStorage.setItem("cd-"+c,JSON.stringify(v))}catch(e){}}};
-const snap=()=>({L,turn,left:3,score,solved:[...solved].map(s=>slots.indexOf(s)),award,dir:DIR,ic:IC,over,msg:MODE==="h2h"?"":msg,pops:PP,mode:MODE,pc:PC,ps:PS,g:GN,tally:TALLY,st:STAT,tm:tmv(),te:TE,hq:HQ,hu:HU,dn:DNO});
+const snap=()=>({L,turn,left:3,score,solved:[...solved].map(s=>slots.indexOf(s)),award,dir:DIR,ic:IC,over,msg:MODE==="h2h"?"":msg,pops:PP,mode:MODE,pc:PC,ps:PS,g:GN,tally:TALLY,st:STAT,tm:tmv(),te:TE,hq:HQ,hu:HU,dn:DNO,rc:RACE&&!over?1:0});
 function applySnap(s,loud){const k=cur?{i:slots.indexOf(cur.w),cell:cur.cell}:null;
- MODE=s.mode||"three";PC=s.pc||0;PS=s.ps||0;GN=s.g||1;TALLY=s.tally||[0,0,0];STAT=s.st||newStat();TM=s.tm||[0,0];if(online)MYMS=Math.max(MYMS,TM[online.seat]||0);TE=s.te||0;HQ=s.hq||[0,0];HU=s.hu||0;DNO=s.dn||0;DIR=s.dir||["A","D"];IC=s.ic||[0,1];setNames();award=s.award||Array(slots.length).fill(null);
+ MODE=s.mode||"three";PC=s.pc||0;PS=s.ps||0;GN=s.g||1;TALLY=s.tally||[0,0,0];STAT=Object.assign(newStat(),s.st||{});TM=s.tm||[0,0];if(online)MYMS=Math.max(MYMS,TM[online.seat]||0);TE=s.te||0;HQ=s.hq||[0,0];HU=s.hu||0;DNO=s.dn||0;DIR=s.dir||["A","D"];IC=s.ic||[0,1];setNames();award=s.award||Array(slots.length).fill(null);
  PP=s.pops||[];const mx=PP.reduce((m,p)=>Math.max(m,p.id),0);if(loud&&mx>lastPopId)showPops(PP.filter(p=>p.id>lastPopId&&!(online&&p.by===online.seat)));lastPopId=Math.max(lastPopId,mx);
- L=s.L;turn=s.turn;left=3;score=s.score;solved=new Set(s.solved.map(i=>slots[i]));over=s.over;msg=s.msg||"";pend=[];
- if(k&&k.i>=0&&!over)cur={w:slots[k.i],cell:k.cell};else{cur=null;if(!over)pick(null)}}
+ const wasRace=RACE;L=s.L;turn=s.turn;left=3;score=s.score;solved=new Set(s.solved.map(i=>slots[i]));over=s.over;msg=s.msg||"";pend=[];RACE=!!s.rc&&!s.over;if(!RACE||!wasRace)rmsg="";
+ if(RACE&&!wasRace&&loud)flash("The puzzle has an error! The grid is full, but something is wrong. You can both fix it now.");
+ if(k&&k.i>=0&&!over)cur={w:slots[k.i],cell:k.cell};else{cur=null;pick(null)}}
 const link=()=>location.origin+location.pathname+"?game="+online.code;
 function sync(){if(!online)return;online.dirty=true;if(!online.pushing)flush()}
 async function flush(){online.pushing=true;
@@ -396,8 +473,9 @@ async function pollOnce(force){if(!online)return;
  if(note){note="";render()}
  if(!online.joined&&j.joined){online.joined=true;ask("<h1>Your friend joined!</h1>"+av(online.seat,96)+"<p>Mode: <b>"+MN[MODE]+"</b>. You play <b>"+pd(online.seat)+"</b>. "+goTxt()+"</p>"+h2hNote(),[["Start",()=>{render();tutAsk()}]])}
  if(online.joined&&j.state&&(j.state.g||1)!==GN&&j.version>online.ver){newGameFrom(j);return}
- if(j.version>online.ver&&(force||MODE==="h2h"||turn!==online.seat)&&!(MODE==="h2h"&&(online.pushing||online.q.length))){const prev=turn;online.ver=j.version;online.act=Date.now();applySnap(j.state,true);render();
-  if(!over&&prev!==turn&&turn===online.seat)show("<h1>Your turn</h1><p>"+(msg?msg+"<br><br>":"")+"You play <b>"+pd(turn)+"</b>.</p>","Start my turn",()=>render())}}
+ if(over&&!online.pushing&&j.state&&j.state.over&&(JSON.stringify(j.state.score)!==JSON.stringify(score)||(j.state.st&&j.state.st.fb!==undefined?j.state.st.fb:null)!==STAT.fb)){online.ver=j.version;applySnap(j.state,true);overShown=false;render();return}
+ if(j.version>online.ver&&(force||MODE==="h2h"||RACE||turn!==online.seat)&&!(MODE==="h2h"&&(online.pushing||online.q.length))){const prev=turn;online.ver=j.version;online.act=Date.now();applySnap(j.state,true);render();
+  if(!over&&!RACE&&prev!==turn&&turn===online.seat)show("<h1>Your turn</h1><p>"+(msg?msg+"<br><br>":"")+"You play <b>"+pd(turn)+"</b>.</p>","Start my turn",()=>render())}}
 function loop(){clearInterval(timer);timer=setInterval(()=>{if(online&&!document.hidden&&!online.pushing&&(!over||chatOpen||Date.now()-overAt<300000)&&(MODE!=="h2h"||Date.now()-lastInput<180000||!gateOpen()))pollOnce().catch(()=>{})},MODE==="h2h"?1500:4000)}
 document.addEventListener("visibilitychange",()=>{if(online&&!document.hidden&&(!over||Date.now()-overAt<300000))pollOnce().catch(()=>{})});
 function waitScreen(){ask('<h1>Invite a friend</h1>'+av(online.seat,96)+'<p>Send this link to a friend. When they open it, the game begins. Mode: <b>'+MN[MODE]+'</b>. You are Player 1 and play <b>'+pd(online.seat)+'</b>'+(MODE==="h2h"?'. You both type at the same time.':' and go first.')+'</p><b id="lk"></b>',
@@ -452,8 +530,8 @@ function tools(){const bl=document.getElementById("bell"),cb=document.getElement
  bl.hidden=!online||over;bl.textContent=online&&online.alerts?"🔔 Turn alerts on":"🔔 Get turn alerts";
  cb.hidden=!live;document.getElementById("rulesb").hidden=!on;document.getElementById("sndb").hidden=!on;cb.textContent=unread?"💬 Taunt ("+unread+")":"💬 Taunt";cb.className=unread?"new":"";
  const hb=document.getElementById("hintb"),kb2=document.getElementById("clkb");
- kb2.hidden=!on||!gateOpen();
- hb.hidden=!(on&&MODE==="h2h"&&gateOpen()&&!over);
+ kb2.hidden=!on||!gateOpen();document.getElementById("endg").hidden=!(on&&RACE&&!over);
+ hb.hidden=!(on&&MODE==="h2h"&&gateOpen()&&!over&&!RACE);
  if(!hb.hidden){const P=online?online.seat:0,theirs=!PRAC&&HU<3&&hqOK(1-P),idle=HU<3&&!theirs&&(Date.now()-(online?online.act:lastInput))>60000;
   hb.textContent=theirs?"💡 "+NAMES[1-P]+" wants a hint":idle?"💡 Stuck? Try a hint":"💡 Hint";hb.className=(theirs||idle)?"new":""}}
 function renderChat(){const l=document.getElementById("chl");l.innerHTML="";
@@ -503,7 +581,7 @@ const clockMs=()=>{if(!gateOpen())return 0;if(MODE==="h2h")return Math.max(0,((o
 function paintClock(){const b=document.getElementById("clkb");if(!b||b.hidden)return;const t=fmt(clockMs());b.textContent=clkHide?"⏱":"⏱ "+t;b.setAttribute("aria-label",clkHide?"Show timer":"Timer "+t+". Tap to hide.")}
 document.getElementById("clkb").onclick=()=>{clkHide=!clkHide;try{localStorage.setItem("kc-clk",clkHide?"0":"1")}catch(e){}paintClock()};
 function clockTick(){const live=online?online.joined:!!PRAC;
- if(live&&gateOpen()&&!over&&!document.hidden&&Date.now()-lastInput<90000&&(MODE==="h2h"||(online?turn===online.seat:turn===0)))MYMS+=1000;
+ if(live&&gateOpen()&&!over&&!document.hidden&&Date.now()-lastInput<90000&&(MODE==="h2h"||RACE||(online?turn===online.seat:turn===0)))MYMS+=1000;
  if(MODE==="h2h"&&live)tools();paintClock();hintSync()}
 setInterval(clockTick,1000);setInterval(gateTick,250);
 
@@ -526,13 +604,14 @@ function hintPanel(added){const P=online?online.seat:0,Q=1-P,nm=NAMES[Q];
  else if(hqOK(P)){t="Waiting for "+nm+" to agree…";b=[["Cancel request",cancelHint,1],["Close",null,1]]}
  else{t="A hint needs you both. Ask "+nm+", and if they agree a correct letter appears. It never finishes a word.";b=[["Ask "+nm,doHint,0,1],["Close",null,1]]}
  ask('<div id="hpm" data-hu="'+HU+'" data-sig="'+hintSig()+'"><h1>Hint</h1>'+dots+"<p>"+t+"</p></div>",b)}
-document.getElementById("hintb").onclick=hintPanel;
+document.getElementById("hintb").onclick=hintPanel;document.getElementById("endg").onclick=endGame;
 
 /* ---------- share card ---------- */
 let cardBlob=null;
 const ownCount=()=>{const n=[0,0,0];L.forEach(r=>r.forEach(v=>{if(v)n[v.h?2:v.o]++}));return n};
-const cardAlt=()=>{const n=ownCount();return "KleptoCross result grid, colored by who won each square: "+NAMES[0]+" "+n[0]+", "+NAMES[1]+" "+n[1]+(n[2]?", hints "+n[2]:"")+"."};
-function cardText(){const sc=STAT.sc||[0,0];return "KleptoCross"+(DNO?" Daily #"+DNO:"")+": "+NAMES[0]+" "+score[0]+" – "+NAMES[1]+" "+score[1]+", "+(sc[0]+sc[1])+" steals. Play at "+location.origin}
+const siteUrl=()=>location.origin+location.pathname;
+const cardAlt=()=>{const n=ownCount();return "KleptoCross result grid, colored by who won each square, with an X on "+NAMES[1]+"’s squares: "+NAMES[0]+" "+n[0]+", "+NAMES[1]+" "+n[1]+(n[2]?", hints "+n[2]:"")+"."};
+function cardText(){const sc=STAT.sc||[0,0];return "KleptoCross"+(DNO?" Daily #"+DNO:"")+": "+NAMES[0]+" "+score[0]+" – "+NAMES[1]+" "+score[1]+", "+(sc[0]+sc[1])+" steals. Play at "+siteUrl()}
 function cardCanvas(){const W=1080,H=1440,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),e=effC(),cols=[PAL[e[0]].s,PAL[e[1]].s],INK="#16181D",MUT="#4F566A";
  const rr=(a,b,w,hh,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+hh,r);x.arcTo(a+w,b+hh,a,b+hh,r);x.arcTo(a,b+hh,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
  x.fillStyle="#F6F6F3";x.fillRect(0,0,W,H);x.textAlign="center";
@@ -543,11 +622,11 @@ function cardCanvas(){const W=1080,H=1440,cv=document.createElement("canvas");cv
  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const px=gx+c*cs+2,py=gy+r*cs+2,sz=cs-4;
   if(!white(r,c)){x.fillStyle="#1F2430";rr(px,py,sz,sz,8);x.fill();continue}
   const v=L[r][c];x.fillStyle=!v?"#E4E7EE":v.h?"#B4BAC8":cols[v.o];rr(px,py,sz,sz,8);x.fill();
-  if(v&&!v.h&&v.o===1){x.fillStyle="#fff";x.beginPath();x.arc(px+sz/2,py+sz/2,13,0,7);x.fill()}}
+  if(v&&!v.h&&v.o===1){x.strokeStyle="#fff";x.lineWidth=9;x.lineCap="round";x.beginPath();x.moveTo(px+sz*.3,py+sz*.3);x.lineTo(px+sz*.7,py+sz*.7);x.moveTo(px+sz*.7,py+sz*.3);x.lineTo(px+sz*.3,py+sz*.7);x.stroke()}}
  const sc=STAT.sc||[0,0],t=tmv(),win=score[0]===score[1]?-1:(score[0]>score[1]?0:1);
  [0,1].forEach(i=>{const x0=108+i*462,y0=1130;
   x.fillStyle=cols[i];rr(x0,y0,66,66,10);x.fill();x.fillStyle="#fff";x.textAlign="center";x.font="700 38px system-ui,sans-serif";x.fillText(inits(PN[i],i),x0+33,y0+47);
-  if(i===1){x.fillStyle="#fff";x.beginPath();x.arc(x0+54,y0+12,6,0,7);x.fill()}
+  if(i===1){x.strokeStyle="#fff";x.lineWidth=3;x.lineCap="round";x.beginPath();x.moveTo(x0+48,y0+6);x.lineTo(x0+60,y0+18);x.moveTo(x0+60,y0+6);x.lineTo(x0+48,y0+18);x.stroke()}
   x.textAlign="left";x.fillStyle=INK;x.font="700 36px system-ui,sans-serif";x.fillText(NAMES[i]+(win===i?" ★":""),x0+86,y0+30);
   x.fillStyle=MUT;x.font="600 30px system-ui,sans-serif";x.fillText(score[i]+" pts · "+sc[i]+(sc[i]===1?" steal":" steals"),x0+86,y0+72);
   if(MODE!=="h2h"&&!(PRAC&&i===1))x.fillText(fmt(t[i])+" on turns",x0+86,y0+112)});
@@ -561,12 +640,12 @@ async function shareCard(){let b=cardBlob;if(!b){try{b=await new Promise(r=>card
  const f=b&&new File([b],"kleptocross.png",{type:"image/png"});
  try{if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:cardText()});return}}catch(e){if(e&&e.name==="AbortError")return}
  let u="";try{u=cardCanvas().toDataURL("image/png")}catch(e){}
- ask('<h1>Your result</h1><img alt="'+cardAlt()+'" src="'+u+'" style="width:100%;border-radius:10px"><p style="color:var(--mut);font-size:14px">Press and hold the picture to save or share it.</p>',[["Close"]])}
+ ask('<h1>Your result</h1><a href="'+siteUrl()+'" target="_blank" rel="noopener"><img alt="'+cardAlt()+'" src="'+u+'" style="width:100%;border-radius:10px"></a><p style="color:var(--mut);font-size:14px">Tap the picture to open the game, or press and hold it to save or share it.</p>',[["Close"]])}
 
 /* ---------- practice against the computer ---------- */
 const LV=[{n:"Easy",err:.22,steal:.15,dly:[2600,4800],tl:2200},{n:"Medium",err:.1,steal:.4,dly:[1600,3000],tl:1500},{n:"Hard",err:.03,steal:.75,dly:[900,1700],tl:900}];
 function practiceMenu(){ask("<h1>Practice vs computer</h1><p>Play alone against the computer. It plays the same rules, including stealing.</p>",
- [[MB("Three letters","Up to 3 letters a turn."),()=>practiceLevel("three")],[MB("Full word","As many letters as you like."),()=>practiceLevel("word")],[MB("Head to head","No turns. You both type at once."),()=>practiceLevel("h2h")],["Back",menu,1]])}
+ [[MB("Three letters","Up to 3 letters a turn."),()=>practiceLevel("three")],[MB("Full word","One full word per turn."),()=>practiceLevel("word")],[MB("Head to head","No turns. You both type at once."),()=>practiceLevel("h2h")],["Back",menu,1]])}
 function practiceLevel(m){ask("<h1>How tough?</h1>",[[MB("Easy","Slower and makes mistakes. Steals rarely."),()=>askName(()=>startPractice(m,0))],[MB("Medium","A fair match."),()=>askName(()=>startPractice(m,1))],[MB("Hard","Quick, accurate, and happy to steal."),()=>askName(()=>startPractice(m,2))],["Back",practiceMenu,1]])}
 function startPractice(m,lvl){clearTimeout(botT);MODE=m;PRAC={lvl,m};online=null;
  const nx=PZ.length>1?(pn0+1+Math.floor(Math.random()*(PZ.length-1)))%PZ.length:0;build(nx);
@@ -580,27 +659,46 @@ function botPick(avoid){const lv=LV[PRAC.lvl],hd=DIR[0],cs=[];
  const wt=cs.map(([r,c,w])=>{let x=1;const o=cw[r+","+c][hd];if(o&&!solved.has(o)&&o.cells.filter(([a,b])=>!L[a][b]).length===1)x+=lv.steal*10;
   const em=w.cells.filter(([a,b])=>!L[a][b]).length;if(em===1)x+=2;else if(em<=3)x+=1;return x});
  let t=wt.reduce((a,b)=>a+b,0)*Math.random(),i=0;for(;i<cs.length-1;i++){t-=wt[i];if(t<=0)break}return cs[i]}
-function botTurn(){if(!PRAC||over||turn!==1||MODE==="h2h")return;const lv=LV[PRAC.lvl],plan=[];
- if(MODE==="word"){const p=botPick();if(p){p[2].cells.forEach(([r,c])=>{if(!L[r][c]&&plan.length<8)plan.push([r,c])})}}
+function botTurn(){if(!PRAC||over||RACE||turn!==1||MODE==="h2h")return;const lv=LV[PRAC.lvl],plan=[];
+ if(MODE==="word"){const p=botPick();if(p){p[2].cells.forEach(([r,c])=>{if(!L[r][c]&&plan.length<9)plan.push([r,c])})}}
  else{const n=Math.random()<.2?2:3;for(let i=0;i<n;i++){const p=botPick(plan);if(p)plan.push([p[0],p[1]])}}
  msg=(msg?msg+" ":"")+"Computer is thinking…";render();
  clearTimeout(botT);botT=setTimeout(()=>{if(!PRAC||over||turn!==1)return;BOTACT=true;
   try{plan.forEach(([r,c])=>{const ch=Math.random()<lv.err?randL(G[r][c]):G[r][c];pend.push({r,c,prev:L[r][c]});L[r][c]={ch,o:1,a:1,t:Date.now()}});submit()}finally{BOTACT=false}},lv.tl*Math.max(1,plan.length)+Math.random()*600)}
-function botH2H(){clearTimeout(botT);if(!PRAC||MODE!=="h2h"||over)return;const lv=LV[PRAC.lvl];
+function botH2H(){if(RACE)return;clearTimeout(botT);if(!PRAC||MODE!=="h2h"||over)return;const lv=LV[PRAC.lvl];
  botT=setTimeout(()=>{if(!PRAC||over)return;
   if(gateOpen()&&!document.hidden&&!document.getElementById("ovl").classList.contains("show")){const p=botPick();
    if(p){const r=p[0],c=p[1],ch=Math.random()<lv.err?randL(G[r][c]):G[r][c];BOTACT=true;
-    try{const pops=applyMove({r,c,ch,t:Date.now()},1);PP=PP.concat(pops).slice(-8);over=isOver();if(over&&!TE)TE=srvNow();render();showPops(pops)}finally{BOTACT=false}}}
+    try{const pops=applyMove({r,c,ch,t:Date.now()},1);PP=PP.concat(pops).slice(-8);over=isOver();if(over&&!TE)TE=srvNow();if(over&&STAT.fb==null)STAT.fb=1;else raceCheck();render();showPops(pops)}finally{BOTACT=false}}}
   botH2H()},lv.dly[0]+Math.random()*(lv.dly[1]-lv.dly[0]))}
 /* ---------- game over, awards, rematch ---------- */
 const nextTally=()=>{const t=TALLY.slice();if(score[0]>score[1])t[0]++;else if(score[1]>score[0])t[1]++;else t[2]++;return t};
 const seriesLine=(t,min)=>t[0]+t[1]+t[2]>=min?'<p style="color:var(--mut);margin:0">Series: '+NAMES[0]+" "+t[0]+" – "+NAMES[1]+" "+t[1]+(t[2]?" ("+t[2]+" tied)":"")+"</p>":"";
-function awardsHTML(){const rows=[],n=i=>NAMES[i],b=STAT.bs,f=STAT.ff,x=STAT.fx;
- let bi=-1;[0,1].forEach(i=>{if(b[i]&&(bi<0||b[i].pts>b[bi].pts))bi=i});
- if(bi>=0)rows.push("🏴‍☠️ <b>Biggest steal</b><br>"+n(bi)+" took "+b[bi].w+" for "+b[bi].pts+" points");
- let fi=-1;[0,1].forEach(i=>{if(f[i]&&(fi<0||f[i].ms<f[fi].ms))fi=i});
- if(fi>=0)rows.push("⚡ <b>Fastest fingers</b><br>"+n(fi)+" finished "+f[fi].w+" in "+(f[fi].ms<1000?"under a second":(f[fi].ms/1000).toFixed(1)+" seconds"));
- if(x[0]!==x[1]){const w=x[0]>x[1]?0:1;rows.push("✏️ <b>Most corrections</b><br>"+n(w)+" fixed "+x[w]+" of "+n(1-w)+"’s wrong letters")}
+function awardsHTML(){const rows=[],n=i=>NAMES[i],S=STAT,wr=w=>w.cells.every(([x,y])=>L[x][y]&&L[x][y].ch===G[x][y]);
+ const own=[0,0],stl=[0,0],big=[0,0],bigW=["",""],lw=[0,0],lwW=["",""],mic=[0,0],ast=[0,0];
+ // Awards only count words that ended up correct and were completed correctly.
+ slots.forEach((w,i)=>{const a=award[i];if(!a||a.k===0||!wr(w))return;const P=a.w,len=w.cells.length;
+  if(len>lw[P]){lw[P]=len;lwW[P]=w.ans}
+  if(w.dir!==DIR[P]){stl[P]++;if(a.p>big[P]){big[P]=a.p;bigW[P]=w.ans}if(len>=6)mic[P]++}
+  else{own[P]++;if(w.cells.some(([x,y])=>L[x][y].a===1-P))ast[1-P]++}});
+ const lead=a=>a[0]===a[1]?-1:(a[0]>a[1]?0:1),add=(ic,nm,t)=>rows.push(ic+" <b>"+nm+"</b><br>"+t),okw=(i,P)=>{const a=award[i];return !!(a&&a.w===P&&a.k!==0&&wr(slots[i]))};
+ let i=lead(big);if(i>=0&&big[i]>0)add("🏴‍☠️","Biggest steal",n(i)+" took "+bigW[i]+" for "+big[i]+" points");
+ i=lead(stl);if(i>=0&&stl[i]>0)add("🤚","Most steals",n(i)+" stole "+stl[i]+(stl[i]===1?" word":" words")+" in total");
+ i=lead(S.fx);if(i>=0&&S.fx[i]>0)add("✏️","Most corrections",n(i)+" fixed "+S.fx[i]+" of "+n(1-i)+"’s wrong letters");
+ const cs=[0,1].filter(P=>!S.fx[1-P]);if(cs.length===2)add("🛡️","Clean sheet","Neither player ever had a wrong letter fixed by the other");else if(cs.length)add("🛡️","Clean sheet",n(cs[0])+" never had a wrong letter fixed by "+n(1-cs[0]));
+ i=lead(lw);if(i>=0&&lw[i]>0)add("📏","Longest word",n(i)+" completed "+lwW[i]+" ("+lw[i]+" letters) correctly");
+ if(S.fb===0||S.fb===1)add("🎯","Final blow",n(S.fb)+" placed the last letter that finished the grid");
+ i=lead(ast);if(i>=0&&ast[i]>0)add("🤝","Best assist",n(i)+" placed letters that let "+n(1-i)+" finish "+ast[i]+(ast[i]===1?" word":" words"));
+ [0,1].forEach(P=>{if(stl[P]>own[P])add("🧹","Sweep",n(P)+" finished more words in "+n(1-P)+"’s direction than their own")});
+ if(MODE==="three"){
+  [0,1].forEach(P=>{const t=(S.t3[P]||[]).filter(j=>okw(j,P));if(t.length>=3)add("3️⃣","Triple steal",n(P)+" stole "+t.length+" different words in a single turn")});
+  [0,1].forEach(P=>{const k=(S.wb[P]||[]).filter(j=>okw(j,P)).length;if(k>0)add("🔒","Locked down",n(P)+" won back "+k+(k===1?" word after it was":" words after they were")+" stolen")})}
+ if(MODE==="word"){
+  const bb=[0,1].map(P=>S.bb[P]&&okw(S.bb[P].i,P)?S.bb[P].n:0);i=lead(bb);if(i>=0&&bb[i]>0)add("🧠","Big brain",n(i)+" placed "+slots[S.bb[i].i].ans+" ("+bb[i]+" letters) in a single turn");
+  [0,1].forEach(P=>{if(mic[P]>0)add("🎤","Mic drop",n(P)+" stole a word of 6+ letters")})}
+ if(MODE==="h2h"){const wn=score[0]===score[1]?-1:(score[0]>score[1]?0:1);
+  if(wn>=0&&S.hm&&S.hm[wn]<S.hm[1-wn])add("🔥","Comeback",n(wn)+" was behind at the halfway mark, then won");
+  if(Math.abs(score[0]-score[1])<=3)add("📸","Photo finish","The final score was within a few points. A shared award, not a win")}
  return rows.length?'<ul class="aw">'+rows.map(r=>"<li>"+r+"</li>").join("")+"</ul>":""}
 function gameOverUI(){const w=score[0]===score[1]?"It’s a tie.":NAMES[score[0]>score[1]?0:1]+" wins.";
  prepCard();
@@ -640,7 +738,7 @@ const kb=document.getElementById("kb");
 kb.innerHTML=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].map((r,i)=>'<div class="row">'+[...r].map(x=>'<button class="k" data-k="'+x+'">'+x+"</button>").join("")+(i===2?'<button class="k w" data-k="⌫" aria-label="Undo letter">⌫</button>':"")+"</div>").join("")+'<button id="end">Submit</button>';
 kb.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="end"){submit();return}const k=b.dataset.k;if(k==="⌫")back();else type(k)};
 document.addEventListener("keydown",e=>{if(chatOpen||document.getElementById("ovl").classList.contains("show")||e.metaKey||e.ctrlKey)return;
- if(/^[a-zA-Z]$/.test(e.key))type(e.key.toUpperCase());else if(e.key==="Backspace")back()});
+ if(/^[a-zA-Z]$/.test(e.key))type(e.key.toUpperCase());else if(e.key==="Backspace")back();else if(e.key==="ArrowRight"){e.preventDefault();cycle(1)}else if(e.key==="ArrowLeft"){e.preventDefault();cycle(-1)}});
 const gq=new URLSearchParams(location.search).get("game");
 start();render();
 if(gq&&/^[A-Za-z0-9]{4,8}$/.test(gq)){const gc=gq.toUpperCase(),gk=new URLSearchParams(location.search).get("k");if(gk||saved.get(gc))joinGame(gc,gk);else askName(()=>joinGame(gc,gk))}else menu();
