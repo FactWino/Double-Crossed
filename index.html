@@ -138,6 +138,23 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sp{position:relative;opacity:0;animation:spo 7s infinite both}
 .sp.st::before{width:130px;height:130px;margin:-65px 0 0 -65px}
 @keyframes spo{0%,56%{opacity:0;transform:translateY(8px) scale(.5)}62%{opacity:1;transform:scale(1.12)}66%,88%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-14px)}}
+.sg{position:relative}
+.sg .mc.mine{color:var(--me)}.sg .mc.fl{color:var(--oc)}.sg .mc.hl{background:var(--hl)}.sg .mc.sd{color:var(--me);background:var(--met)}
+.sg .mc.me2{color:var(--me);animation:sj2 7s infinite both}.sg .mc.fo{color:var(--oc);animation:un 7s infinite both}
+.rg{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px var(--ink)}
+.rg.on{opacity:1;animation:pulse 1s infinite}
+.rg.r1{animation:r1 7s infinite both,pulse 1s infinite}.rg.r2{animation:r2 7s infinite both,pulse 1s infinite}.rg.r3{animation:r3 7s infinite both,pulse 1s infinite}.rg.r3w{animation:r3w 7s infinite both,pulse 1s infinite}.rg.r4{animation:r4 7s infinite both,pulse 1s infinite}
+.nx{position:absolute;right:-6px;top:-12px;font:900 20px system-ui,sans-serif;color:#d62828;opacity:0;animation:nxa 7s infinite both;z-index:2}
+.sg .mp.now{animation:mpn 7s infinite}
+@keyframes r1{0%,11%{opacity:1}12%,97%{opacity:0}100%{opacity:1}}
+@keyframes r2{0%,11%{opacity:0}12%,25%{opacity:1}26%,100%{opacity:0}}
+@keyframes r3{0%,25%{opacity:0}26%,93%{opacity:1}98%,100%{opacity:0}}
+@keyframes r3w{0%,25%{opacity:0}26%,47%{opacity:1}48%,100%{opacity:0}}
+@keyframes r4{0%,47%{opacity:0}48%,80%{opacity:1}84%,100%{opacity:0}}
+@keyframes nxa{0%,50%{opacity:0;transform:scale(.5)}54%{opacity:1;transform:scale(1.2)}58%,78%{opacity:1;transform:none}84%,100%{opacity:0}}
+@keyframes sj2{0%,40%{background:var(--card)}44%,93%{background:var(--met)}98%,100%{background:var(--card)}}
+@keyframes un{0%,44%{background:var(--ot)}52%,93%{background:var(--card)}98%,100%{background:var(--ot)}}
+@keyframes mpn{0%,38%{opacity:0;transform:translateY(8px) scale(.5)}44%{opacity:1;transform:scale(1.2)}66%{opacity:1;transform:translateY(-12px)}82%,100%{opacity:0;transform:translateY(-20px)}}
 </style>
 </head>
 <body>
@@ -162,6 +179,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <script type="text/plain" id="main">
 const nyDay=(()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-").map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/864e5)}catch(e){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}})();
 const HASHP=/^#p(\d+)$/.test(location.hash);
+// The puzzle set cycles (wraps around) for the daily puzzle, rematches and practice, until more batches are added.
 const pn0=(()=>{const m=/^#p(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=PZ.length)return +m[1]-1;return nyDay%PZ.length})();
 const DAYNO=Math.max(1,nyDay-Math.floor(Date.UTC(2026,10,28)/864e5)+1);
 let pn,G,CK;
@@ -205,6 +223,7 @@ const API="/api/game";
 // hm = score at the halfway mark (head to head), t3 = best triple steal, sf = words stolen from each player,
 // wb = words won back, bb = biggest word placed in one turn (full word mode).
 const newStat=()=>({sc:[0,0],fx:[0,0],fb:null,hm:null,t3:[null,null],sf:[[],[]],wb:[[],[]],bb:[null,null]});
+let AW=[null,null],AWSEED="";
 let L,turn,left,score,solved,cur,pend,award,PP,msg,over,overShown,note="",online=null,timer=null,lastPopId=0,MODE="three",PC=0,lastPingAt=0,PS=0,GN=1,TALLY=[0,0,0],STAT=newStat(),overAt=0;
 let RACE=false,rmsg="";
 let TM=[0,0],MYMS=0,TE=0,HQ=[0,0],HU=0,DNO=0,RD=[false,false],SA=0,OFF=0,T0=0,PRAC=null,BOTACT=false,botT=null;
@@ -224,7 +243,7 @@ const pd=i=>DN[DIR[i]==="A"?0:1];
 const myTurn=()=>gateOpen()&&(BOTACT||RACE||(!online?(!PRAC||MODE==="h2h"||turn===0):(MODE==="h2h"||turn===online.seat)));
 const me=()=>online?online.seat:(PRAC?0:turn);
 const viewer=()=>online?online.seat:(PRAC?0:turn);
-function start(){TM=[0,0];MYMS=0;TE=0;HQ=[0,0];HU=0;DNO=(!HASHP&&pn===pn0&&GN===1&&!PRAC)?DAYNO:0;L=Array.from({length:N},()=>Array(N).fill(null));turn=0;left=3;score=[0,0];solved=new Set();pend=[];award=Array(slots.length).fill(null);PP=[];msg="";over=false;overShown=false;PC=0;PS=0;STAT=newStat();RACE=false;rmsg="";pick(null)}
+function start(){AWSEED=Math.random().toString(36).slice(2);TM=[0,0];MYMS=0;TE=0;HQ=[0,0];HU=0;DNO=(!HASHP&&pn===pn0&&GN===1&&!PRAC)?DAYNO:0;L=Array.from({length:N},()=>Array(N).fill(null));turn=0;left=3;score=[0,0];solved=new Set();pend=[];award=Array(slots.length).fill(null);PP=[];msg="";over=false;overShown=false;PC=0;PS=0;STAT=newStat();RACE=false;rmsg="";pick(null)}
 const myWords=()=>slots.filter(s=>s.dir===DIR[viewer()]);
 const mine=()=>myWords().filter(s=>!solved.has(s));
 const isP=(r,c)=>pend.findIndex(p=>p.r===r&&p.c===c);
@@ -409,13 +428,19 @@ const sgd=h=>'<div class="sg">'+h+"</div>",gcell=(t,r,c,cl)=>'<div class="mc '+(
 const subBtn='<div class="spw"><span class="mb">Submit</span></div>';
 // All tutorial animations share one 5-wide grid.
 const stealDemo=()=>dmw(sgd(gcell(tb("C",1),1,4,"me")+gcell("S",2,1,"ow")+gcell("T",2,2,"ow")+gcell("E",2,3,"ow")+gcell(tb("A",2),2,4,"me")+gcell("L",2,5,"ow")+gcell(tb("T",3),3,4,"me"))+'<div class="spw"><div class="sp st" style="color:var(--me)"><span class="sc"><small>'+NAMES[viewer()]+' stole STEAL</small><b>+33</b></span></div></div>');
-const demoType=()=>dmw(sgd(gcell(tb("S",1),2,1,"cu")+gcell(tb("U",2),2,2)+gcell(tb("N",3),2,3)+gcell("",2,4)+gcell("",2,5)));
-const demoWord=()=>dmw(sgd(gcell(tb("S",1),2,1,"cu")+gcell(tb("T",2),2,2)+gcell(tb("E",3),2,3)+gcell(tb("A",4),2,4)+gcell(tb("L",5)+dpop("+15","late"),2,5))+subBtn);
-const demoChange=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell(sw("R","T"),2,3)));
-const demoSubmit=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell("T"+dpop("+13"),2,3))+subBtn);
-const demoScore=()=>dmw(sgd(gcell("C",2,1)+gcell("A",2,2)+gcell(tb("T",3)+dpop("+13"),2,3)));
-const demoFix=()=>dmw(sgd(gcell("P",2,1)+gcell(sw("X","L"),2,2)+gcell("A",2,3)+gcell(sw("Z","")+dpop("−13","ng"),2,4)+gcell("E",2,5)));
-const demoHint=()=>dmw(sgd(gcell("C",2,1)+gcell("L",2,2)+gcell(tb("U","h")+dpop("💡"),2,3)+gcell("",2,4)+gcell("S",2,5))+'<div class="spw"><div class="tt">💡 Hint &nbsp; ○ ○ ○</div></div>');
+const CCp=[1,4],Sp=[2,1],Tp=[2,2],Ep=[2,3],Ap=[2,4],Lp=[2,5],T3p=[3,4];
+const gc=(p,t,cl)=>gcell(t||"",p[0],p[1],cl),ring=n=>'<i class="rg r'+n+'"></i>',rgOn='<i class="rg on"></i>';
+const blanks=ex=>[Sp,Tp,Ep,Lp].filter(p=>!(ex||[]).includes(p)).map(p=>gc(p,"")).join("");
+const dneg=t=>'<span class="mp ng" style="color:#d62828">'+t+"</span>";
+// Every demo uses the same 5x3 board: STEAL across (your friend's word) and CAT down (yours).
+const demoType=()=>dmw(sgd(gc(CCp,tb("C",1)+ring(1),"mine hl")+gc(Ap,tb("A",2)+ring(2),"mine hl")+gc(T3p,tb("T",3)+ring(3),"mine hl")+blanks()));
+const demoWord=()=>dmw(sgd(gc(CCp,tb("C",1)+ring(1),"mine hl")+gc(Ap,tb("A",2)+ring(2),"mine hl")+gc(T3p,tb("T",3)+'<i class="rg r3w"></i>',"mine hl")+gc(Sp,'<i class="rg r4"></i><span class="nx">✕</span>')+blanks([Sp]))+subBtn);
+const demoChange=()=>dmw(sgd(gc(CCp,"C","mine hl")+gc(Ap,"A","mine hl")+gc(T3p,sw("R","T")+rgOn,"mine hl")+blanks()));
+const demoSubmit=()=>dmw(sgd(gc(CCp,tb("C",1),"me")+gc(Ap,tb("A",2),"me")+gc(T3p,tb("T",3)+dpop("+13"),"me")+blanks())+subBtn);
+const demoScore=()=>dmw(sgd(gc(CCp,tb("C",1)+ring(1),"me2")+gc(Ap,tb("A",2)+ring(2),"me2")+gc(T3p,tb("T",3)+ring(3)+dpop("+13","now"),"me2")+blanks()));
+const demoFix=()=>dmw(sgd(gc(Sp,"S","fo")+gc(Tp,'<b class="a" style="color:var(--oc)">H</b><b class="n" style="color:var(--me)">T</b>'+dpop("+3"),"fo")+gc(Ep,"E","fo")+gc(Ap,"A","fo")+gc(Lp,'<b class="a" style="color:var(--oc)">R</b>'+dneg("−15"),"fo")));
+const demoHint=()=>dmw(sgd(gc(Sp,"S","fl")+gc(Lp,"L","fl")+gc(CCp,"C","mine")+gc(Ep,tb("E","h")+dpop("💡"))+gc(Tp,"")+gc(Ap,"")+gc(T3p,""))+'<div class="spw"><div class="tt">💡 Hint &nbsp; ○ ○ ○</div></div>');
+const demoTaunt=()=>dmw(sgd(gc(CCp,"C","sd")+gc(Sp,"S","sd")+gc(Tp,"T","sd")+gc(Ep,"E","sd")+gc(Ap,"A","sd")+gc(Lp,"L","sd")+gc(T3p,"T","sd"))+'<div class="spw"><div class="tt">💬 Nice try! 😏</div></div>');
 function TUTS(){const h=MODE==="h2h",lim=MODE==="three"?" You can place up to 3 letters a turn.":MODE==="word"?" On your turn you can fill in one word, and only one.":" There are no turns: you and your friend type at the same time.";
  const t0=["Pick a square and type",demoType(),"Tap a square in one of your words, then type. The pulsing square is where your next letter goes."+lim];
  const ow=["One word a turn",demoWord(),"In Full word mode you can fill in one word on your turn, and only one. Tap Submit when it’s done."];
@@ -424,9 +449,10 @@ function TUTS(){const h=MODE==="h2h",lim=MODE==="three"?" You can place up to 3 
  const scr=["Words score instantly",demoScore(),"A word scores the moment its last letter goes in, and the points pop up over your last letter. Be quick!"];
  const stl=["Steal a word",stealDemo(),"Finish a word in your friend’s direction to steal it: 15 + 1 per letter, and the whole word turns your color. A popover shows who stole what, with the points you just earned."];
  const fix=["Fix a mistake",demoFix(),"Wrong letters aren’t marked. If you or your friend fix one, every wrong letter in that word disappears and the points it earned are taken back. Fixing a letter your friend got wrong earns you 3 points."];
- const hnt=["Hints",demoHint(),"Stuck? Tap 💡. When you both tap it, a correct letter appears for both of you. A hint never finishes a word, and each game has 3."];
- const tnt=["Taunt","<div class=\"tt\">💬 Nice try! 😏</div>","Taunt your friend any time, with a one-tap taunt or your own words. Messages pop up at the top for a few seconds. Swipe one away to dismiss it."];
- return h?[t0,scr,stl,fix,hnt,tnt]:MODE==="word"?[t0,ow,chg,sub,stl,fix,tnt]:[t0,chg,sub,stl,fix,tnt]}
+ const hnt=["Hints",demoHint(),(PRAC?"Stuck? Tap 💡 and the computer agrees, so a correct letter appears. A hint never finishes a word, and each game has 3.":"Stuck? Tap 💡. When you both tap it, a correct letter appears for both of you. A hint never finishes a word, and each game has 3.")];
+ const tnt=["Taunt",demoTaunt(),"Taunt your friend any time, with a one-tap taunt or your own words. Messages pop up at the top for a few seconds. Swipe one away to dismiss it."];
+ // Only the rules for the chosen mode. Taunts exist only in games against a friend.
+  return (h?[t0,scr,stl,fix,hnt]:MODE==="word"?[t0,ow,chg,sub,stl,fix]:[t0,chg,sub,stl,fix]).concat(PRAC?[]:[tnt])}
 function tut(i,skip,done){const T=TUTS(),t=T[i],last=i===T.length-1;
  ask("<h1>"+t[0]+"</h1>"+t[1]+"<p>"+t[2]+'</p><p style="color:var(--mut);font-size:13px">'+(i+1)+" of "+T.length+"</p>",last?[["Got it",done||null]]:[["Next",()=>tut(i+1,skip,done),0,1],[skip||"Close",done||null,1]])}
 function tutAsk(done){done=done||readyScreen;ask("<h1>New to KleptoCross?</h1><p>A short animated tour shows every move.</p>",[["View tutorial",()=>tut(0,"Skip",done),0,1],["Skip",done,1]])}
@@ -610,9 +636,9 @@ document.getElementById("hintb").onclick=hintPanel;document.getElementById("endg
 let cardBlob=null;
 const ownCount=()=>{const n=[0,0,0];L.forEach(r=>r.forEach(v=>{if(v)n[v.h?2:v.o]++}));return n};
 const siteUrl=()=>location.origin+location.pathname;
-const cardAlt=()=>{const n=ownCount();return "KleptoCross result grid, colored by who won each square, with an X on "+NAMES[1]+"’s squares: "+NAMES[0]+" "+n[0]+", "+NAMES[1]+" "+n[1]+(n[2]?", hints "+n[2]:"")+"."};
-function cardText(){const sc=STAT.sc||[0,0];return "KleptoCross"+(DNO?" Daily #"+DNO:"")+": "+NAMES[0]+" "+score[0]+" – "+NAMES[1]+" "+score[1]+", "+(sc[0]+sc[1])+" steals. Play at "+siteUrl()}
-function cardCanvas(){const W=1080,H=1440,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),e=effC(),cols=[PAL[e[0]].s,PAL[e[1]].s],INK="#16181D",MUT="#4F566A";
+const cardAlt=()=>{const n=ownCount();return "KleptoCross result grid, colored by who won each square, with an X on "+NAMES[1]+"’s squares: "+NAMES[0]+" "+n[0]+", "+NAMES[1]+" "+n[1]+(n[2]?", hints "+n[2]:"")+"."+(AW.some(Boolean)?" Awards: "+AW.filter(Boolean).map(a=>NAMES[a.P]+", "+a.nm).join("; ")+".":"")};
+function cardText(){const sc=STAT.sc||[0,0];return "KleptoCross"+(DNO?" Daily #"+DNO:"")+": "+NAMES[0]+" "+score[0]+" – "+NAMES[1]+" "+score[1]+", "+(sc[0]+sc[1])+" steals."+AW.filter(Boolean).map(a=>" "+NAMES[a.P]+": "+a.nm+".").join("")+" Play at "+siteUrl()}
+function cardCanvas(){const aws=AW.filter(Boolean),ah=aws.length*146,W=1080,H=1440+ah,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),e=effC(),cols=[PAL[e[0]].s,PAL[e[1]].s],INK="#16181D",MUT="#4F566A";
  const rr=(a,b,w,hh,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+hh,r);x.arcTo(a+w,b+hh,a,b+hh,r);x.arcTo(a,b+hh,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
  x.fillStyle="#F6F6F3";x.fillRect(0,0,W,H);x.textAlign="center";
  x.fillStyle=INK;x.font="700 78px Georgia,serif";x.fillText("KleptoCross",W/2,115);
@@ -630,10 +656,17 @@ function cardCanvas(){const W=1080,H=1440,cv=document.createElement("canvas");cv
   x.textAlign="left";x.fillStyle=INK;x.font="700 36px system-ui,sans-serif";x.fillText(NAMES[i]+(win===i?" ★":""),x0+86,y0+30);
   x.fillStyle=MUT;x.font="600 30px system-ui,sans-serif";x.fillText(score[i]+" pts · "+sc[i]+(sc[i]===1?" steal":" steals"),x0+86,y0+72);
   if(MODE!=="h2h"&&!(PRAC&&i===1))x.fillText(fmt(t[i])+" on turns",x0+86,y0+112)});
- x.textAlign="center";x.fillStyle=INK;x.font="700 38px system-ui,sans-serif";
- const tot=MODE==="h2h"?Math.max(0,(TE||srvNow())-T0):t[0]+t[1];
- x.fillText((MODE==="h2h"?"Solved in ":"Total play time ")+fmt(tot),W/2,1335);
- x.fillStyle=MUT;x.font="600 30px system-ui,sans-serif";x.fillText(location.host||"kleptocross.netlify.app",W/2,1392);
+  // the award each player earned
+  aws.forEach((a,k)=>{const y=1290+k*146;
+   x.fillStyle="#E9ECF2";rr(60,y,960,132,18);x.fill();x.fillStyle=cols[a.P];rr(60,y,16,132,8);x.fill();
+   x.textAlign="left";x.fillStyle=INK;x.font="700 38px system-ui,sans-serif";x.fillText("★ "+a.nm,104,y+46);
+   x.fillStyle=MUT;x.font="600 27px system-ui,sans-serif";
+   const ln=[""];a.t.split(" ").forEach(w=>{const t=ln[ln.length-1]?ln[ln.length-1]+" "+w:w;if(x.measureText(t).width>880&&ln[ln.length-1])ln.push(w);else ln[ln.length-1]=t});
+   ln.slice(0,2).forEach((q,j)=>x.fillText(j===1&&ln.length>2?q+"…":q,104,y+84+j*34))});
+  x.textAlign="center";x.fillStyle=INK;x.font="700 38px system-ui,sans-serif";
+  const tot=MODE==="h2h"?Math.max(0,(TE||srvNow())-T0):t[0]+t[1];
+ x.fillText((MODE==="h2h"?"Solved in ":"Total play time ")+fmt(tot),W/2,1335+ah);
+ x.fillStyle=MUT;x.font="600 30px system-ui,sans-serif";x.fillText(location.host||"kleptocross.netlify.app",W/2,1392+ah);
  return cv}
 function prepCard(){cardBlob=null;try{cardCanvas().toBlob(b=>{cardBlob=b},"image/png")}catch(e){}}
 async function shareCard(){let b=cardBlob;if(!b){try{b=await new Promise(r=>cardCanvas().toBlob(r,"image/png"))}catch(e){}}
@@ -674,34 +707,41 @@ function botH2H(){if(RACE)return;clearTimeout(botT);if(!PRAC||MODE!=="h2h"||over
 /* ---------- game over, awards, rematch ---------- */
 const nextTally=()=>{const t=TALLY.slice();if(score[0]>score[1])t[0]++;else if(score[1]>score[0])t[1]++;else t[2]++;return t};
 const seriesLine=(t,min)=>t[0]+t[1]+t[2]>=min?'<p style="color:var(--mut);margin:0">Series: '+NAMES[0]+" "+t[0]+" – "+NAMES[1]+" "+t[1]+(t[2]?" ("+t[2]+" tied)":"")+"</p>":"";
-function awardsHTML(){const rows=[],n=i=>NAMES[i],S=STAT,wr=w=>w.cells.every(([x,y])=>L[x][y]&&L[x][y].ch===G[x][y]);
- const own=[0,0],stl=[0,0],big=[0,0],bigW=["",""],lw=[0,0],lwW=["",""],mic=[0,0],ast=[0,0];
- // Awards only count words that ended up correct and were completed correctly.
- slots.forEach((w,i)=>{const a=award[i];if(!a||a.k===0||!wr(w))return;const P=a.w,len=w.cells.length;
-  if(len>lw[P]){lw[P]=len;lwW[P]=w.ans}
-  if(w.dir!==DIR[P]){stl[P]++;if(a.p>big[P]){big[P]=a.p;bigW[P]=w.ans}if(len>=6)mic[P]++}
-  else{own[P]++;if(w.cells.some(([x,y])=>L[x][y].a===1-P))ast[1-P]++}});
- const lead=a=>a[0]===a[1]?-1:(a[0]>a[1]?0:1),add=(ic,nm,t)=>rows.push(ic+" <b>"+nm+"</b><br>"+t),okw=(i,P)=>{const a=award[i];return !!(a&&a.w===P&&a.k!==0&&wr(slots[i]))};
- let i=lead(big);if(i>=0&&big[i]>0)add("🏴‍☠️","Biggest steal",n(i)+" took "+bigW[i]+" for "+big[i]+" points");
- i=lead(stl);if(i>=0&&stl[i]>0)add("🤚","Most steals",n(i)+" stole "+stl[i]+(stl[i]===1?" word":" words")+" in total");
- i=lead(S.fx);if(i>=0&&S.fx[i]>0)add("✏️","Most corrections",n(i)+" fixed "+S.fx[i]+" of "+n(1-i)+"’s wrong letters");
- const cs=[0,1].filter(P=>!S.fx[1-P]);if(cs.length===2)add("🛡️","Clean sheet","Neither player ever had a wrong letter fixed by the other");else if(cs.length)add("🛡️","Clean sheet",n(cs[0])+" never had a wrong letter fixed by "+n(1-cs[0]));
- i=lead(lw);if(i>=0&&lw[i]>0)add("📏","Longest word",n(i)+" completed "+lwW[i]+" ("+lw[i]+" letters) correctly");
- if(S.fb===0||S.fb===1)add("🎯","Final blow",n(S.fb)+" placed the last letter that finished the grid");
- i=lead(ast);if(i>=0&&ast[i]>0)add("🤝","Best assist",n(i)+" placed letters that let "+n(1-i)+" finish "+ast[i]+(ast[i]===1?" word":" words"));
- [0,1].forEach(P=>{if(stl[P]>own[P])add("🧹","Sweep",n(P)+" finished more words in "+n(1-P)+"’s direction than their own")});
- if(MODE==="three"){
-  [0,1].forEach(P=>{const t=(S.t3[P]||[]).filter(j=>okw(j,P));if(t.length>=3)add("3️⃣","Triple steal",n(P)+" stole "+t.length+" different words in a single turn")});
-  [0,1].forEach(P=>{const k=(S.wb[P]||[]).filter(j=>okw(j,P)).length;if(k>0)add("🔒","Locked down",n(P)+" won back "+k+(k===1?" word after it was":" words after they were")+" stolen")})}
- if(MODE==="word"){
-  const bb=[0,1].map(P=>S.bb[P]&&okw(S.bb[P].i,P)?S.bb[P].n:0);i=lead(bb);if(i>=0&&bb[i]>0)add("🧠","Big brain",n(i)+" placed "+slots[S.bb[i].i].ans+" ("+bb[i]+" letters) in a single turn");
-  [0,1].forEach(P=>{if(mic[P]>0)add("🎤","Mic drop",n(P)+" stole a word of 6+ letters")})}
- if(MODE==="h2h"){const wn=score[0]===score[1]?-1:(score[0]>score[1]?0:1);
-  if(wn>=0&&S.hm&&S.hm[wn]<S.hm[1-wn])add("🔥","Comeback",n(wn)+" was behind at the halfway mark, then won");
-  if(Math.abs(score[0]-score[1])<=3)add("📸","Photo finish","The final score was within a few points. A shared award, not a win")}
- return rows.length?'<ul class="aw">'+rows.map(r=>"<li>"+r+"</li>").join("")+"</ul>":""}
+const awRng=sd=>{let h=2166136261>>>0;for(let i=0;i<sd.length;i++){h^=sd.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
+// Every award a player qualifies for. Only one per player is shown (see pickAwards).
+function awardCands(){const c=[],n=i=>NAMES[i],S=STAT,wr=w=>w.cells.every(([x,y])=>L[x][y]&&L[x][y].ch===G[x][y]);
+  const own=[0,0],stl=[0,0],big=[0,0],bigW=["",""],lw=[0,0],lwW=["",""],mic=[0,0],ast=[0,0];
+  // Awards only count words that ended up correct and were completed correctly.
+  slots.forEach((w,i)=>{const a=award[i];if(!a||a.k===0||!wr(w))return;const P=a.w,len=w.cells.length;
+   if(len>lw[P]){lw[P]=len;lwW[P]=w.ans}
+   if(w.dir!==DIR[P]){stl[P]++;if(a.p>big[P]){big[P]=a.p;bigW[P]=w.ans}if(len>=6)mic[P]++}
+   else{own[P]++;if(w.cells.some(([x,y])=>L[x][y].a===1-P))ast[1-P]++}});
+  const lead=a=>a[0]===a[1]?-1:(a[0]>a[1]?0:1),add=(P,ic,nm,t)=>c.push({P,ic,nm,t}),okw=(i,P)=>{const a=award[i];return !!(a&&a.w===P&&a.k!==0&&wr(slots[i]))};
+  let i=lead(big);if(i>=0&&big[i]>0)add(i,"🏴‍☠️","Biggest steal",n(i)+" took "+bigW[i]+" for "+big[i]+" points");
+  i=lead(stl);if(i>=0&&stl[i]>0)add(i,"🤚","Most steals",n(i)+" stole "+stl[i]+(stl[i]===1?" word":" words")+" in total");
+  i=lead(S.fx);if(i>=0&&S.fx[i]>0)add(i,"✏️","Most corrections",n(i)+" fixed "+S.fx[i]+" of "+n(1-i)+"’s wrong letters");
+  [0,1].forEach(P=>{if(!S.fx[1-P])add(P,"🛡️","Clean sheet",n(P)+" never had a wrong letter fixed by "+n(1-P))});
+  i=lead(lw);if(i>=0&&lw[i]>0)add(i,"📏","Longest word",n(i)+" completed "+lwW[i]+" ("+lw[i]+" letters) correctly");
+  if(S.fb===0||S.fb===1)add(S.fb,"🎯","Final blow",n(S.fb)+" placed the last letter that finished the grid");
+  i=lead(ast);if(i>=0&&ast[i]>0)add(i,"🤝","Best assist",n(i)+" placed letters that let "+n(1-i)+" finish "+ast[i]+(ast[i]===1?" word":" words"));
+  [0,1].forEach(P=>{if(stl[P]>own[P])add(P,"🧹","Sweep",n(P)+" finished more words in "+n(1-P)+"’s direction than their own")});
+  if(MODE==="three"){
+   [0,1].forEach(P=>{const t=(S.t3[P]||[]).filter(j=>okw(j,P));if(t.length>=3)add(P,"3️⃣","Triple steal",n(P)+" stole "+t.length+" different words in a single turn")});
+   [0,1].forEach(P=>{const k=(S.wb[P]||[]).filter(j=>okw(j,P)).length;if(k>0)add(P,"🔒","Locked down",n(P)+" won back "+k+(k===1?" word after it was":" words after they were")+" stolen")})}
+  if(MODE==="word"){
+   const bb=[0,1].map(P=>S.bb[P]&&okw(S.bb[P].i,P)?S.bb[P].n:0);i=lead(bb);if(i>=0&&bb[i]>0)add(i,"🧠","Big brain",n(i)+" placed "+slots[S.bb[i].i].ans+" ("+bb[i]+" letters) in a single turn");
+   [0,1].forEach(P=>{if(mic[P]>0)add(P,"🎤","Mic drop",n(P)+" stole a word of 6+ letters")})}
+  if(MODE==="h2h"){const wn=score[0]===score[1]?-1:(score[0]>score[1]?0:1);
+   if(wn>=0&&S.hm&&S.hm[wn]<S.hm[1-wn])add(wn,"🔥","Comeback",n(wn)+" was behind at the halfway mark, then won");
+   if(Math.abs(score[0]-score[1])<=3)[0,1].forEach(P=>add(P,"📸","Photo finish",n(P)+" and "+n(1-P)+" finished within a few points. A shared award, not a win"))}
+  return c}
+// One award per player, chosen at random from the ones they qualify for. The pick is seeded from the game,
+// so both phones show the same awards.
+function pickAwards(){const c=awardCands(),r=awRng((online?online.code:AWSEED)+"|"+GN+"|"+pn+"|"+score.join(",")+"|"+STAT.fb);
+  return[0,1].map(P=>{const l=c.filter(a=>a.P===P);return l.length?l[Math.floor(r()*l.length)]:null})}
+function awardsHTML(){const rows=AW.filter(Boolean);return rows.length?'<ul class="aw">'+rows.map(a=>"<li>"+a.ic+" <b>"+a.nm+"</b><br>"+a.t+"</li>").join("")+"</ul>":""}
 function gameOverUI(){const w=score[0]===score[1]?"It’s a tie.":NAMES[score[0]>score[1]?0:1]+" wins.";
- prepCard();
+ AW=pickAwards();prepCard();
  ask("<h1>"+w+"</h1><p>"+NAMES[0]+": "+score[0]+"<br>"+NAMES[1]+": "+score[1]+"</p>"+awardsHTML()+(online?seriesLine(nextTally(),2):""),
   [["Share result",shareCard,0,1],online?["Rematch",rematch]:["Play again",()=>startPractice(PRAC.m,PRAC.lvl)],["New game",()=>{location.href=location.pathname},1]]);sfx("win")}
 const newGameHTML=()=>"<h1>Rematch!</h1><p>Game "+GN+". You play <b>"+pd(online.seat)+"</b>."+(MODE==="h2h"?" You both type at the same time.":online.seat===0?" You go first.":" "+NAMES[0]+" goes first.")+"</p>"+seriesLine(TALLY,1);
